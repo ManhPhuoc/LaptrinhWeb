@@ -1,4 +1,4 @@
-﻿using SV22T1020704.DataLayers.Interfaces;
+using SV22T1020704.DataLayers.Interfaces;
 using SV22T1020704.DataLayers.SQLServer;
 using SV22T1020704.Models.Common;
 using SV22T1020704.Models.Partner;
@@ -124,6 +124,11 @@ namespace SV22T1020704.BusinessLayers
 
             // 3. Trả về danh sách các mục dữ liệu (DataItems)
             return task.Result.DataItems;
+        }
+
+        public static Supplier? GetSupplier(int supplierID)
+        {
+            return supplierDB.GetAsync(supplierID).Result;
         }
         #endregion
 

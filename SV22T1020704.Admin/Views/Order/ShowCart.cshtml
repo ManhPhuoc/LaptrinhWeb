@@ -46,11 +46,11 @@
                                href="~/Order/EditCartItem?productId=@item.ProductID" onclick="openModal(event, this)">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <!-- Xóa khỏi giỏ bằng JS Ajax -->
-                            <a class="btn btn-sm btn-danger"
-                               href="javascript:;" onclick="if(confirm('Xóa mặt hàng này khỏi giỏ?')) deleteCartItem(@item.ProductID);">
+                            <!-- Giảm số lượng bằng JS Ajax -->
+                            <button type="button" class="btn btn-sm btn-danger"
+                                    onclick="decreaseCartItem(event, @item.ProductID);">
                                 <i class="bi bi-dash"></i>
-                            </a>
+                            </button>
                         </td>
                     </tr>
                 }
@@ -66,10 +66,11 @@
 
         <div class="text-end">
             <!-- Nút gọi JS ajax để xóa toàn bộ giỏ hàng -->
-            <a class="btn btn-sm btn-danger mt-2" href="javascript:;" onclick="if(confirm('Xóa toàn bộ giỏ hàng?')) clearCart();">
+            <button type="button" class="btn btn-sm btn-danger mt-2" 
+                    onclick="if(confirm('Xóa toàn bộ giỏ hàng?')) clearCart(event);">
                 <i class="bi bi-trash"></i>
                 Xóa giỏ hàng
-            </a>
+            </button>
         </div>
     </div>
 </div>

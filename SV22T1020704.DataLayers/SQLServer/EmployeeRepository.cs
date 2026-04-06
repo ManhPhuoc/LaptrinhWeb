@@ -1,4 +1,4 @@
-﻿using Dapper;
+using Dapper;
 using SV22T1020704.DataLayers.Interfaces;
 using SV22T1020704.Models.Common;
 using SV22T1020704.Models.HR;
@@ -63,7 +63,7 @@ namespace SV22T1020704.DataLayers.SQLServer
         public async Task<Employee?> GetAsync(int id)
         {
             using var connection = GetConnection();
-            var sql = "SELECT EmployeeID, FullName, BirthDate, Address, Phone, Email, Photo, IsWorking FROM Employees WHERE EmployeeID = @id";
+            var sql = "SELECT EmployeeID, FullName, BirthDate, Address, Phone, Email, Photo, IsWorking, RoleNames FROM Employees WHERE EmployeeID = @id";
             return await connection.QueryFirstOrDefaultAsync<Employee>(sql, new { id });
         }
 
@@ -144,6 +144,14 @@ namespace SV22T1020704.DataLayers.SQLServer
             var sql = "SELECT COUNT(*) FROM Employees WHERE Email = @email AND EmployeeID <> @id";
             int count = await connection.ExecuteScalarAsync<int>(sql, new { email, id });
             return count == 0;
+        }
+
+        public async Task<bool> UpdateRolesAsync(int employeeID, string roleNames)
+        {
+            using var connection = GetConnection();
+            var sql = "UPDATE Employees SET RoleNames = @roleNames WHERE EmployeeID = @employeeID";
+            int rows = await connection.ExecuteAsync(sql, new { employeeID, roleNames });
+            return rows > 0;
         }
     }
 }

@@ -1,4 +1,4 @@
-﻿@model SV22T1020704.Models.Catalog.Product
+@model SV22T1020704.Models.Catalog.Product
 @{
     // Thiết lập tiêu đề trang nếu chưa có từ Controller
     ViewBag.Title = (Model.ProductID == 0) ? "Bổ sung mặt hàng" : "Cập nhật mặt hàng";
@@ -119,5 +119,33 @@
                 </form>
             </div>
         </div>
+
+        @if (Model.ProductID > 0)
+        {
+            <div id="photos-container">
+                @await Html.PartialAsync("ListPhotos", Model.ProductID)
+            </div>
+            <div id="attributes-container">
+                @await Html.PartialAsync("ListAttributes", Model.ProductID)
+            </div>
+        }
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Hiển thị thông báo thành công
+            var message = "@TempData["Message"]";
+            if (message) {
+                showToast(message, "success");
+            }
+
+            // Hiển thị thông báo lỗi
+            var error = "@TempData["Error"]";
+            if (error) {
+                showToast(error, "danger");
+            }
+        });
+    </script>
+}

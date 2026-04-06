@@ -1,4 +1,4 @@
-﻿using SV22T1020704.Models.Sales;
+using SV22T1020704.Models.Sales;
 using System.Runtime.InteropServices;
 
 namespace SV22T1020704.Admin
@@ -71,8 +71,7 @@ namespace SV22T1020704.Admin
         //Xóa giỏ hàng
         public static void ClearCart()
         {
-            var cart = new List<OrderDetailViewInfo>();
-            ApplicationContext.SetSessionData(CART, cart);
+            ApplicationContext.HttpContext?.Session.Remove(CART);
         }
     }
 }

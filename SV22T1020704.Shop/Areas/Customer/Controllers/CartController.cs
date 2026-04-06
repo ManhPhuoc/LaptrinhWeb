@@ -43,6 +43,7 @@ namespace SV22T1020704.Shop.Areas.Customer.Controllers
         /// Sau khi thêm → quay lại trang trước (không bắt về Cart).
         /// </summary>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddToCart(int productId, int quantity = 1, string? returnUrl = null)
         {
             try
@@ -66,6 +67,7 @@ namespace SV22T1020704.Shop.Areas.Customer.Controllers
         /// Cập nhật số lượng sản phẩm trong giỏ
         /// </summary>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateQuantity(int productId, int quantity)
         {
             try
@@ -85,10 +87,23 @@ namespace SV22T1020704.Shop.Areas.Customer.Controllers
         /// Xóa sản phẩm ra khỏi giỏ hàng
         /// </summary>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Remove(int productId)
         {
             await _cartService.RemoveFromCartAsync(GetUserId(), productId);
             TempData["SuccessMessage"] = "Đã xóa sản phẩm khỏi giỏ hàng.";
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Xóa toàn bộ giỏ hàng
+        /// </summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Clear()
+        {
+            await _cartService.ClearCartAsync(GetUserId());
+            TempData["SuccessMessage"] = "Đã xóa sạch giỏ hàng.";
             return RedirectToAction("Index");
         }
 

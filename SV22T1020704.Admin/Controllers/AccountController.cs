@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using SV22T1020704.Admin;
 using SV22T1020704.BusinessLayers;
 using SV22T1020704.Models.Security;
 using System.Linq;
@@ -80,9 +82,10 @@ namespace SV22T1020704.Admin.Controllers
         }
 
         [HttpPost]
-        public IActionResult ChangePassword(string oldPassword, string newPassword, string confirmPassword)
+        [Authorize]
+        public async Task<IActionResult> ChangePassword(string oldPassword, string newPassword, string confirmPassword)
         {
-            if (string.IsNullOrEmpty(oldPassword) || string.IsNullOrEmpty(newPassword))
+            if (string.IsNullOrWhiteSpace(oldPassword) || string.IsNullOrWhiteSpace(newPassword) || string.IsNullOrWhiteSpace(confirmPassword))
             {
                 ViewBag.ErrorMessage = "Vui lòng nhập đầy đủ thông tin mật khẩu.";
                 return View();
@@ -90,12 +93,41 @@ namespace SV22T1020704.Admin.Controllers
 
             if (newPassword != confirmPassword)
             {
-                ViewBag.ErrorMessage = "Mật khẩu mới và xác nhận mật khẩu không khớp nhau.";
+                ViewBag.ErrorMessage = "Xác nhận mật khẩu mới không khớp.";
                 return View();
             }
 
-            // Logic cập nhật mật khẩu vào Database sẽ viết tại đây sau này
-            return RedirectToAction("Index", "Home");
+            // Lấy thông tin user hiện tại từ Cookie/Claims
+            var userData = User.GetUserData();
+            if (userData == null || string.IsNullOrEmpty(userData.UserName))
+            {
+                return RedirectToAction("Login");
+            }
+
+            // 1. Kiểm tra mật khẩu cũ (Authorize)
+            string hashedOldPassword = CryptHelper.HashMD5(oldPassword);
+            var authResult = await UserAccountService.AuthorizeEmployeeAsync(userData.UserName, hashedOldPassword);
+
+            if (authResult == null)
+            {
+                ViewBag.ErrorMessage = "Mật khẩu cũ không chính xác.";
+                return View();
+            }
+
+            // 2. Cập nhật mật khẩu mới
+            string hashedNewPassword = CryptHelper.HashMD5(newPassword);
+            bool success = await UserAccountService.ChangePasswordEmployeeAsync(userData.UserName, hashedNewPassword);
+
+            if (success)
+            {
+                ViewBag.SuccessMessage = "Thay đổi mật khẩu thành công!";
+                return View();
+            }
+            else
+            {
+                ViewBag.ErrorMessage = "Có lỗi xảy ra khi cập nhật mật khẩu. Vui lòng thử lại sau.";
+                return View();
+            }
         }
         /// <summary>
         /// Đăng xuất

@@ -213,24 +213,39 @@
 
     <!-- SCRIPTS -->
     <script>
-        // Init Lucide Icons
-        lucide.createIcons();
-
-        // Cart Badge Loading
-        document.addEventListener('DOMContentLoaded', function () {
-            var badge = document.getElementById('cartBadge');
-            if (badge) {
-                fetch('/Customer/Cart/GetCartCount')
-                    .then(r => r.json())
-                    .then(data => {
-                        if (data.count > 0) {
-                            badge.textContent = data.count;
-                            badge.classList.remove('hidden');
-                        }
-                    })
-                    .catch(() => {});
+        (function() {
+            // Khởi tạo Lucide Icons
+            if (window.lucide) {
+                window.lucide.createIcons();
             }
-        });
+
+            document.addEventListener('DOMContentLoaded', function () {
+                // Load Cart Badge
+                var badge = document.getElementById('cartBadge');
+                if (badge) {
+                    fetch('/Customer/Cart/GetCartCount')
+                        .then(function(r) { return r.json(); })
+                        .then(function(data) {
+                            if (data && data.count > 0) {
+                                badge.textContent = data.count;
+                                badge.classList.remove('hidden');
+                            }
+                        })
+                        .catch(function(e) { console.warn('Cart count error:', e); });
+                }
+
+                // Tự động ẩn thông báo
+                var alerts = document.querySelectorAll('#successAlert, #errorAlert');
+                alerts.forEach(function(alert) {
+                    setTimeout(function() {
+                        alert.classList.add('opacity-0', '-translate-y-4', 'transition-all', 'duration-700');
+                        setTimeout(function() { 
+                            if(alert.parentNode) alert.remove(); 
+                        }, 700);
+                    }, 3500);
+                });
+            });
+        })();
     </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

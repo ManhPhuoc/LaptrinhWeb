@@ -47,5 +47,9 @@ namespace SV22T1020704.Shop.Data.Entities
         public virtual Category? Category { get; set; }
 
         public virtual ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+
+        public virtual ICollection<ProductPhoto> Photos { get; set; } = new List<ProductPhoto>();
+
+        public virtual ICollection<ProductAttribute> Attributes { get; set; } = new List<ProductAttribute>();
     }
 }

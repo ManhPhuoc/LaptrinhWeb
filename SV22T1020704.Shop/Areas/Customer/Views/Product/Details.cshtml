@@ -24,11 +24,37 @@
     <div class="p-6 md:p-12">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
             <!-- PRODUCT IMAGE -->
+            <!-- PRODUCT GALLERY (Đồng bộ theo mẫu Xe tập đi) -->
             <div class="space-y-4">
-                <div class="aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-ui-border group">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="@Model.ProductName"
-                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                @* Ảnh chính - Không viền, nền xám nhạt, chống cắt ảnh *@
+                <div class="aspect-square bg-gray-100/50 rounded-3xl overflow-hidden group relative flex items-center justify-center">
+                    <img id="mainImage" src="@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{Model.Photo}"))" 
+                         alt="@Model.ProductName"
+                         class="max-w-full max-h-full object-contain transition-all duration-500" />
                 </div>
+
+                @* Thư viện ảnh nhỏ (Thumbnails) - Căn trái, kích thước nhỏ gọn *@
+                @if (Model.Photos != null && Model.Photos.Any())
+                {
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        @* Ảnh mặc định đầu tiên *@
+                        <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-brand cursor-pointer shadow-sm transition-all hover:scale-105 gallery-thumb active"
+                             onclick="changeMainImage(this, '@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{Model.Photo}"))')">
+                            <img src="@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{Model.Photo}"))" 
+                                 class="w-full h-full object-cover" />
+                        </div>
+
+                        @foreach (var p in Model.Photos)
+                        {
+                            <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-transparent cursor-pointer shadow-sm transition-all hover:scale-105 gallery-thumb"
+                                 onclick="changeMainImage(this, '@Url.Content($"~/images/products/{p.Photo}")')">
+                                <img src="@Url.Content($"~/images/products/{p.Photo}")" 
+                                     alt="@p.Description"
+                                     class="w-full h-full object-cover" />
+                            </div>
+                        }
+                    </div>
+                }
             </div>
 
             <!-- PRODUCT INFO -->
@@ -68,6 +94,58 @@
                     }
                 </div>
 
+                <!-- PRODUCT TABS (Integrated into Right Column) -->
+                <div class="mb-8 bg-gray-50/30 rounded-2xl border border-ui-border overflow-hidden">
+                    <div class="flex border-b border-ui-border bg-gray-50/50">
+                        <button onclick="switchTab('desc')" 
+                                id="tab-btn-desc"
+                                class="px-6 py-4 text-[10px] font-black uppercase tracking-widest border-b-2 transition-all tab-btn active border-brand text-brand bg-white">
+                            Mô tả
+                        </button>
+                        <button onclick="switchTab('spec')" 
+                                id="tab-btn-spec"
+                                class="px-6 py-4 text-[10px] font-black uppercase tracking-widest border-b-2 transition-all tab-btn border-transparent text-ui-muted hover:text-ui-text">
+                            Thông số
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 max-h-[400px] overflow-y-auto custom-scrollbar">
+                        <!-- Tab Content: Description -->
+                        <div id="tab-content-desc" class="tab-content transition-opacity duration-300">
+                            @if (!string.IsNullOrEmpty(Model.ProductDescription))
+                            {
+                                <div class="prose prose-sm max-w-none text-ui-text/80 leading-relaxed italic">
+                                    @Html.Raw(Model.ProductDescription)
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-ui-muted text-xs font-bold italic py-4 text-center">Chưa có mô tả chi tiết.</p>
+                            }
+                        </div>
+
+                        <!-- Tab Content: Specifications (Hidden by default) -->
+                        <div id="tab-content-spec" class="tab-content hidden opacity-0 transition-opacity duration-300">
+                            @if (Model.Attributes != null && Model.Attributes.Any())
+                            {
+                                <div class="grid grid-cols-1 divide-y divide-ui-border/50">
+                                    @foreach (var attr in Model.Attributes)
+                                    {
+                                        <div class="flex flex-col py-2">
+                                            <span class="text-ui-muted font-bold text-[10px] uppercase tracking-wider">@attr.AttributeName</span>
+                                            <span class="text-ui-text font-black text-xs">@attr.AttributeValue</span>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <p class="text-ui-muted text-xs font-bold italic py-4 text-center">Chưa có thông số kỹ thuật.</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
                 @if (Model.IsSelling)
                 {
                     <form asp-area="Customer" asp-controller="Cart" asp-action="AddToCart" method="post"
@@ -93,17 +171,11 @@
                     </form>
                 }
 
-                @if (!string.IsNullOrEmpty(Model.ProductDescription))
-                {
-                    <div class="pt-8 border-t border-ui-border">
-                        <h3 class="text-xs font-black uppercase tracking-widest text-ui-muted mb-4">Chi tiết sản phẩm</h3>
-                        <div class="prose prose-sm max-w-none text-ui-text/80 leading-relaxed italic">
-                            @Html.Raw(Model.ProductDescription)
-                        </div>
-                    </div>
-                }
             </div>
         </div>
+    </div>
+</div>
+
     </div>
 </div>
 
@@ -118,6 +190,48 @@
             if (val < 1) val = 1;
             if (val > 99) val = 99;
             input.value = val;
+        }
+
+        function changeMainImage(element, src) {
+            // Đổi đường dẫn ảnh chính
+            const mainImg = document.getElementById('mainImage');
+            mainImg.style.opacity = '0';
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = '1';
+            }, 200);
+
+            // Cập nhật trạng thái active cho thumbnail
+            document.querySelectorAll('.gallery-thumb').forEach(el => {
+                el.classList.remove('border-brand', 'active');
+                el.classList.add('border-transparent');
+            });
+            element.classList.add('border-brand', 'active');
+            element.classList.remove('border-transparent');
+        }
+
+        function switchTab(tabId) {
+            // Cập nhật Buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-brand', 'text-brand', 'bg-white');
+                btn.classList.add('border-transparent', 'text-ui-muted');
+            });
+            
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.add('active', 'border-brand', 'text-brand', 'bg-white');
+            activeBtn.classList.remove('border-transparent', 'text-ui-muted');
+
+            // Cập nhật Content
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden', 'opacity-0');
+            });
+
+            const activeContent = document.getElementById(`tab-content-${tabId}`);
+            activeContent.classList.remove('hidden');
+            setTimeout(() => {
+                activeContent.classList.remove('opacity-0');
+            }, 50);
         }
     </script>
 }

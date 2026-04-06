@@ -97,7 +97,14 @@ namespace SV22T1020704.Shop.Services
                     Photo = p.Photo,
                     IsSelling = p.IsSelling,
                     CategoryName = p.Category != null ? p.Category.CategoryName : "",
-                    CategoryId = p.CategoryId
+                    CategoryId = p.CategoryId,
+                    Photos = p.Photos
+                              .Where(pp => !pp.IsHidden)
+                              .OrderBy(pp => pp.DisplayOrder)
+                              .ToList(),
+                    Attributes = p.Attributes
+                                  .OrderBy(pa => pa.DisplayOrder)
+                                  .ToList()
                 })
                 .FirstOrDefaultAsync();
 

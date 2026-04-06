@@ -7,12 +7,36 @@
       "RelativeMoniker": "D:0:0:{1C3FFD2B-286C-43D7-A248-0F3D181803AC}|Notes{1C3FFD2B-286C-43D7-A248-0F3D181803AC}|solutionrelative:ChangeLog.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{68D57F78-6D44-43F0-ADD0-22290E083A77}|SV22T1020704.Admin\\SV22T1020704.Admin.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{68D57F78-6D44-43F0-ADD0-22290E083A77}|SV22T1020704.Admin\\SV22T1020704.Admin.csproj|solutionrelative:sv22t1020704.admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\orderdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\orderdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\areas\\customer\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\areas\\customer\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\areas\\customer\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\areas\\customer\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{68D57F78-6D44-43F0-ADD0-22290E083A77}|SV22T1020704.Admin\\SV22T1020704.Admin.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{68D57F78-6D44-43F0-ADD0-22290E083A77}|SV22T1020704.Admin\\SV22T1020704.Admin.csproj|solutionrelative:sv22t1020704.admin\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\data\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -29,26 +53,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\productlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\productlistviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\orderdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\orderdetailviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\cartitemviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\cartviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.shop\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A447D847-C80C-4E79-A9D9-D3D0268E80E1}|SV22T1020704.Shop\\SV22T1020704.Shop.csproj|solutionrelative:sv22t1020704.shop\\models\\accountviewmodels.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{68D57F78-6D44-43F0-ADD0-22290E083A77}|SV22T1020704.Admin\\SV22T1020704.Admin.csproj|d:\\laptrinhweb\\sv22t1020704\\sv22t1020704.admin\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -80,86 +84,26 @@
               "RelativeDocumentMoniker": "ChangeLog.md",
               "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\ChangeLog.md",
               "RelativeToolTip": "ChangeLog.md",
-              "ViewState": "AgIAADYAAAAAAAAAAAAAAG8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAADoAAAACAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-04-05T13:37:31.641Z",
+              "WhenOpened": "2026-04-06T15:42:57.006Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-04T15:02:29.699Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "SV22T1020704.Shop\\Areas\\Customer\\Controllers\\AccountController.cs",
               "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Controllers\\AccountController.cs",
               "RelativeToolTip": "SV22T1020704.Shop\\Areas\\Customer\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAEoAAAAAAAAAAAA3wEEAAABQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:33:05.985Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Category.cs",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Data\\Entities\\Category.cs",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Data\\Entities\\Category.cs",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Data\\Entities\\Category.cs",
-              "RelativeToolTip": "SV22T1020704.Shop\\Data\\Entities\\Category.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:32:53.02Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-04T14:32:15.692Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ProductListViewModel.cs",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
-              "RelativeToolTip": "SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:32:13.288Z"
+              "WhenOpened": "2026-04-06T00:39:16.679Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "OrderDetailViewModel.cs",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
-              "RelativeToolTip": "SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:32:11.435Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 4,
               "Title": "ErrorViewModel.cs",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\ErrorViewModel.cs",
               "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\ErrorViewModel.cs",
@@ -171,43 +115,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Privacy.cshtml",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
-              "RelativeToolTip": "SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-04-03T17:19:13.066Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "CartItemViewModel.cs",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
-              "RelativeToolTip": "SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:32:04.99Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "CartViewModel.cs",
-              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartViewModel.cs",
-              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\CartViewModel.cs",
-              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartViewModel.cs",
-              "RelativeToolTip": "SV22T1020704.Shop\\Models\\CartViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-04T14:32:04.237Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 3,
               "Title": "AccountViewModels.cs",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\AccountViewModels.cs",
               "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\AccountViewModels.cs",
@@ -219,7 +127,116 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 2,
+              "Title": "CartItemViewModel.cs",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
+              "RelativeToolTip": "SV22T1020704.Shop\\Models\\CartItemViewModel.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:32:04.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "OrderDetailViewModel.cs",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
+              "RelativeToolTip": "SV22T1020704.Shop\\Models\\OrderDetailViewModel.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAYwBwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:32:11.435Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\appsettings.json",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\appsettings.json",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\appsettings.json",
+              "RelativeToolTip": "SV22T1020704.Shop\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-06T00:31:59.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Areas\\Customer\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "SV22T1020704.Shop\\Areas\\Customer\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T00:26:03.61Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SV22T1020704.Admin\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-04T15:02:29.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "SV22T1020704.Shop\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-04T14:32:15.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Data\\Entities\\Category.cs",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Data\\Entities\\Category.cs",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Data\\Entities\\Category.cs",
+              "RelativeToolTip": "SV22T1020704.Shop\\Data\\Entities\\Category.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:32:53.02Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ProductListViewModel.cs",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
+              "RelativeToolTip": "SV22T1020704.Shop\\Models\\ProductListViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T14:32:13.288Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "SV22T1020704.Shop\\Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-03T17:19:13.066Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "_ViewStart.cshtml",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "SV22T1020704.Shop\\Areas\\Customer\\Views\\_ViewStart.cshtml",
@@ -231,7 +248,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "_ViewImports.cshtml",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Shop\\Areas\\Customer\\Views\\_ViewImports.cshtml",
               "RelativeDocumentMoniker": "SV22T1020704.Shop\\Areas\\Customer\\Views\\_ViewImports.cshtml",
@@ -243,7 +260,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\LaptrinhWeb\\SV22T1020704\\SV22T1020704.Admin\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "SV22T1020704.Admin\\Controllers\\HomeController.cs",

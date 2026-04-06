@@ -32,5 +32,9 @@ namespace SV22T1020704.Shop.Models
         public string CategoryName { get; set; } = string.Empty;
 
         public int CategoryId { get; set; }
+
+        public List<SV22T1020704.Shop.Data.Entities.ProductPhoto> Photos { get; set; } = new List<SV22T1020704.Shop.Data.Entities.ProductPhoto>();
+
+        public List<SV22T1020704.Shop.Data.Entities.ProductAttribute> Attributes { get; set; } = new List<SV22T1020704.Shop.Data.Entities.ProductAttribute>();
     }
 }

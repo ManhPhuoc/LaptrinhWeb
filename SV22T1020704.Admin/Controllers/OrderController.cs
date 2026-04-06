@@ -112,6 +112,8 @@ namespace SV22T1020704.Admin.Controllers
             var cart = ShoppingCartHelper.GetShoppingCart();
             return View(cart);
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AddCartItem(int productID, int quantity, decimal salePrice)
         {
             var product = await CatalogDataService.GetProductAsync(productID);
@@ -245,13 +247,40 @@ namespace SV22T1020704.Admin.Controllers
         }
 
         // 6. Xóa một mặt hàng khỏi giỏ hàng tạm
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult DeleteCartItem(int id = 0, int productId = 0)
         {
             ShoppingCartHelper.RemoveItemFormCart(id != 0 ? id : productId);
             return Json(new ApiResult(1, ""));
         }
 
+        // --- MỚI: Giảm số lượng mặt hàng trong giỏ hàng ---
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult DecreaseCartItem(int productId)
+        {
+            var cart = ShoppingCartHelper.GetShoppingCart();
+            var item = cart.FirstOrDefault(m => m.ProductID == productId);
+            if (item != null)
+            {
+                item.Quantity--;
+                if (item.Quantity <= 0)
+                {
+                    ShoppingCartHelper.RemoveItemFormCart(productId);
+                }
+                else
+                {
+                    // Cập nhật lại session (Helper đã đọc tham chiếu list nên chỉ cần Set lại)
+                    ApplicationContext.SetSessionData("ShoppingCart", cart);
+                }
+            }
+            return Json(new ApiResult(1, ""));
+        }
+
         // 7. Xóa sạch giỏ hàng để làm lại từ đầu
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult ClearCart()
         {
             ShoppingCartHelper.ClearCart();

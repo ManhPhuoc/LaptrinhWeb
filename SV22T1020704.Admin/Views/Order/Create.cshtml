@@ -5,6 +5,7 @@
 @{
     ViewBag.Title = "Lập đơn hàng";
 }
+@Html.AntiForgeryToken()
 
 <div class="row">
     <!-- Tìm kiếm & chọn mặt hàng -->
@@ -239,7 +240,7 @@
 
         // ===== Giỏ hàng =====
         function showCart() {
-            fetch('/Order/ShowCart', { cache: 'no-store' })
+            fetch('@Url.Action("ShowCart", "Order")', { cache: 'no-store' })
                 .then(r => r.text())
                 .then(html => {
                     // Chống chèn HTML lỗi làm đơ trang
@@ -252,24 +253,73 @@
                 .catch(err => console.error('ShowCart error:', err));
         }
 
+        function getAntiforgeryToken() {
+            return document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+        }
+
         function addCartItem(event, form) {
             event.preventDefault();
-            fetch('/Order/AddCartItem', { method: 'POST', body: new FormData(form) })
+            fetch('@Url.Action("AddCartItem", "Order")', {
+                method: 'POST',
+                body: new FormData(form)
+            })
                 .then(r => r.json())
                 .then(result => {
                     if (result.code === 1) showCart();
                     else alert(result.message);
+                })
+                .catch(err => {
+                    console.error('AddCartItem error:', err);
+                    alert('Lỗi khi thêm vào giỏ hàng');
                 });
         }
 
-        function deleteCartItem(productId) {
-            fetch(`/Order/DeleteCartItem?productId=${productId}`, { method: 'POST' })
-                .then(() => showCart());
+        function deleteCartItem(event, productId) {
+            if (event) event.preventDefault();
+            if (confirm('Xóa mặt hàng này khỏi giỏ?')) {
+                fetch('@Url.Action("DeleteCartItem", "Order")?productId=' + productId, {
+                    method: 'POST',
+                    headers: { 'RequestVerificationToken': getAntiforgeryToken() }
+                })
+                .then(r => {
+                    if (r.ok) showCart();
+                    else alert('Lỗi khi xóa mặt hàng');
+                })
+                .catch(err => console.error('DeleteCartItem error:', err));
+            }
         }
 
-        function clearCart() {
-            fetch('/Order/ClearCart', { method: 'POST' })
-                .then(() => showCart());
+        function decreaseCartItem(event, productId) {
+            if (event) event.preventDefault();
+            fetch('@Url.Action("DecreaseCartItem", "Order")?productId=' + productId, {
+                method: 'POST',
+                headers: { 'RequestVerificationToken': getAntiforgeryToken() }
+            })
+            .then(r => {
+                if (r.ok) showCart();
+                else alert('Lỗi khi giảm số lượng');
+            })
+            .catch(err => console.error('DecreaseCartItem error:', err));
+        }
+
+        function clearCart(event) {
+            if (event) event.preventDefault();
+            fetch('@Url.Action("ClearCart", "Order")', {
+                method: 'POST',
+                headers: { 'RequestVerificationToken': getAntiforgeryToken() }
+            })
+            .then(r => {
+                if (r.ok) {
+                    showCart();
+                } else {
+                    console.error('ClearCart fetch failed:', r.statusText);
+                    alert('Không thể xóa giỏ hàng (Server error)');
+                }
+            })
+            .catch(err => {
+                console.error('ClearCart error:', err);
+                alert('Lỗi kết nối khi xóa giỏ hàng');
+            });
         }
 
         function updateCartItem(form) {

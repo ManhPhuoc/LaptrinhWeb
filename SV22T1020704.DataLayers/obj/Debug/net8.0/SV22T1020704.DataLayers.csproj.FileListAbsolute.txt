@@ -13,3 +13,4 @@ D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T102070
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\refint\SV22T1020704.DataLayers.dll
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.pdb
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\ref\SV22T1020704.DataLayers.dll
+d:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.sourcelink.json

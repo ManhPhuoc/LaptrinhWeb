@@ -1,4 +1,4 @@
-﻿namespace SV22T1020704.Models.HR
+namespace SV22T1020704.Models.HR
 {
     /// <summary>
     /// Nhân viên
@@ -37,5 +37,9 @@
         /// Nhân viên đang làm việc hay không?
         /// </summary>
         public bool IsWorking { get; set; }        
+        /// <summary>
+        /// Danh sách các quyền của nhân viên (phân cách bởi dấu ; hoặc ,)
+        /// </summary>
+        public string RoleNames { get; set; } = string.Empty;
     }
 }

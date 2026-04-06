@@ -1,4 +1,4 @@
-﻿using SV22T1020704.Models.HR;
+using SV22T1020704.Models.HR;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,5 +22,12 @@ namespace SV22T1020704.DataLayers.Interfaces
         /// </param>
         /// <returns></returns>
         Task<bool> ValidateEmailAsync(string email, int id = 0);
+        /// <summary>
+        /// Cập nhật danh sách quyền cho nhân viên
+        /// </summary>
+        /// <param name="employeeID"></param>
+        /// <param name="roleNames"></param>
+        /// <returns></returns>
+        Task<bool> UpdateRolesAsync(int employeeID, string roleNames);
     }
 }

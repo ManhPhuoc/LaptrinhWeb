@@ -1,55 +1,82 @@
-﻿@{
+@model int
+@{
     Layout = null;
+    var attributes = await SV22T1020704.BusinessLayers.CatalogDataService.ListAttributesAsync(Model);
 }
-<div class="row justify-content-center">
+<div class="row justify-content-center pb-5">
     <div class="col-12">
-        <div class="card card-success card-outline mt-4">
-            <div class="card-header">
-                <div class="row">
+        <div class="card card-outline card-success mt-4 shadow-sm">
+            <div class="card-header bg-white border-bottom">
+                <div class="row align-items-center">
                     <div class="col">
-                        <h6 id="attributes" class="card-title mb-0">
-                            <i class="bi bi-list-check me-2"></i>
+                        <h6 id="attributes" class="mb-0 fw-bold text-success">
+                            <i class="bi bi-list-stars me-2"></i>
                             Thuộc tính mặt hàng
+                            <span class="badge rounded-pill bg-success ms-2">@attributes.Count</span>
                         </h6>
                     </div>
                     <div class="col text-end">
-                        <a class="btn btn-sm btn-primary" href="~/Product/CreateAttribute/123">
-                            <i class="bi bi-plus"></i>
+                        <a class="btn btn-sm btn-success rounded-pill px-3 shadow-none" 
+                           href="~/Product/Attribute/@Model?method=add">
+                            <i class="bi bi-plus-circle me-1"></i>
                             Thêm thuộc tính
                         </a>
                     </div>
                 </div>
             </div>
 
-            <div class="card-body p-1">
-                <table class="table table-bordered table-hover mb-0">
-                    <thead class="table-secondary">
-                        <tr>
-                            <th>Tên thuộc tính</th>
-                            <th>Giá trị</th>
-                            <th style="width:120px" class="text-center">Thứ tự</th>
-                            <th style="width:100px"></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @for (int i = 1; i <= 10; i++)
-                        {
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-secondary small text-uppercase">
                             <tr>
-                                <td>Màu sắc</td>
-                                <td>Đỏ</td>
-                                <td class="text-center">@i</td>
-                                <td class="text-center text-nowrap">
-                                    <a class="btn btn-sm btn-primary" href="~/Product/EditAttribute/123?attributeId=456">
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-                                    <a class="btn btn-sm btn-danger" href="~/Product/DeleteAttribute/123?attributeId=456">
-                                        <i class="bi bi-trash"></i>
-                                    </a>
-                                </td>
+                                <th style="width:30%" class="ps-4 py-3">Tên thuộc tính</th>
+                                <th>Giá trị</th>
+                                <th style="width:120px" class="text-center">Thứ tự</th>
+                                <th style="width:120px" class="text-center pe-4">Thao tác</th>
                             </tr>
-                        }
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            @if (attributes.Count == 0)
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted small">
+                                        <i class="bi bi-list-task d-block fs-2 mb-2 text-light"></i>
+                                        Chưa có thuộc tính nào cho mặt hàng này
+                                    </td>
+                                </tr>
+                            }
+                            @foreach (var item in attributes)
+                            {
+                                <tr>
+                                    <td class="ps-4">
+                                        <span class="fw-semibold text-dark">@item.AttributeName</span>
+                                    </td>
+                                    <td>
+                                        <span class="text-secondary">@item.AttributeValue</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border fw-normal">@item.DisplayOrder</span>
+                                    </td>
+                                    <td class="text-center pe-4 text-nowrap">
+                                        <a class="btn btn-sm btn-outline-success border-0 rounded-circle" 
+                                           href="~/Product/Attribute/@Model?method=edit&attributeId=@item.AttributeID"
+                                           title="Sửa">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger border-0 rounded-circle ajax-delete" 
+                                                data-url="@Url.Action("DeleteAttribute", "Product", new { attributeId = item.AttributeID })"
+                                                title="Xóa">
+                                            <i class="bi bi-trash3"></i>
+                                        </button>
+
+
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>

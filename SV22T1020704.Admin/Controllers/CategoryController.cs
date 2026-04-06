@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using SV22T1020704.Admin;
 using SV22T1020704.BusinessLayers;
 using SV22T1020704.Models;
 using SV22T1020704.Models.Catalog;
@@ -10,6 +12,7 @@ namespace SV22T1020704.Admin.Controllers
     /// <summary>
     /// Các chức năng liên quan đến loại hàng
     /// </summary>
+    [Authorize(Roles = $"{WebUserRoles.Administrator}")]
     public class CategoryController : Controller
     {
         // Hiển thị danh sách loại hàng

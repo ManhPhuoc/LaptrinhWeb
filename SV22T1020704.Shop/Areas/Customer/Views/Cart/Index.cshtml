@@ -49,7 +49,8 @@
                                         <td class="px-6 py-6">
                                             <div class="flex items-center space-x-4">
                                                 <div class="w-20 h-20 flex-shrink-0 bg-gray-50 rounded-2xl overflow-hidden border border-ui-border">
-                                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="@item.ProductName" class="w-full h-full object-cover" />
+                                                    <img src="@(string.IsNullOrEmpty(item.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{item.Photo}"))" 
+                                                         alt="@item.ProductName" class="w-full h-full object-cover" />
                                                 </div>
                                                 <div>
                                                     <a asp-area="Customer" asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId"
@@ -81,7 +82,7 @@
                                         <td class="px-6 py-6 text-right">
                                             <form asp-area="Customer" asp-controller="Cart" asp-action="Remove" method="post">
                                                 <input type="hidden" name="productId" value="@item.ProductId" />
-                                                <button type="submit" class="p-2 rounded-xl text-red-400 hover:text-red-600 hover:bg-red-50 transition-all opacity-0 group-hover:opacity-100">
+                                                <button type="submit" class="p-2 rounded-xl text-red-400 hover:text-red-600 hover:bg-red-50 transition-all shadow-sm border border-transparent hover:border-red-100">
                                                     <i data-lucide="trash-2" class="w-5 h-5"></i>
                                                 </button>
                                             </form>
@@ -91,6 +92,14 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+
+                <div class="flex justify-end mt-4">
+                    <form asp-area="Customer" asp-controller="Cart" asp-action="Clear" method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa toàn bộ sản phẩm trong giỏ hàng không?')">
+                        <button type="submit" class="flex items-center px-6 py-3 text-sm font-bold text-red-500 hover:text-red-700 bg-red-50 hover:bg-red-100 rounded-2xl transition-all border border-red-200 shadow-sm">
+                            <i data-lucide="trash" class="w-4 h-4 mr-2"></i> Xóa giỏ hàng
+                        </button>
+                    </form>
                 </div>
             </div>
 
@@ -138,33 +147,46 @@
 
 @section Scripts {
     <script>
-        lucide.createIcons();
+        (function() {
+            document.addEventListener('DOMContentLoaded', function () {
+                // Chỉ gọi lucide nếu cần (thường đã gọi ở layout)
+                if (window.lucide) { lucide.createIcons(); }
 
-        // AJAX-style quantity buttons (auto-submit on +/-)
-        document.querySelectorAll('.btn-qty-minus').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var input = this.closest('.cart-update-form').querySelector('.qty-input');
-                var val = parseInt(input.value) || 1;
-                if (val > 1) { 
-                    input.value = val - 1; 
-                    this.closest('form').submit(); 
-                }
+                var minusBtns = document.querySelectorAll('.btn-qty-minus');
+                var plusBtns = document.querySelectorAll('.btn-qty-plus');
+                var qtyInputs = document.querySelectorAll('.qty-input');
+
+                minusBtns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var form = this.closest('.cart-update-form');
+                        var input = form.querySelector('.qty-input');
+                        var val = parseInt(input.value) || 1;
+                        if (val > 1) {
+                            input.value = val - 1;
+                            form.submit();
+                        }
+                    });
+                });
+
+                plusBtns.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var form = this.closest('.cart-update-form');
+                        var input = form.querySelector('.qty-input');
+                        var val = parseInt(input.value) || 1;
+                        if (val < 99) {
+                            input.value = val + 1;
+                            form.submit();
+                        }
+                    });
+                });
+
+                qtyInputs.forEach(function (input) {
+                    input.addEventListener('change', function () {
+                        var form = this.closest('form');
+                        if (form) form.submit();
+                    });
+                });
             });
-        });
-        document.querySelectorAll('.btn-qty-plus').forEach(function (btn) {
-            btn.addEventListener('click', function () {
-                var input = this.closest('.cart-update-form').querySelector('.qty-input');
-                var val = parseInt(input.value) || 1;
-                if (val < 99) { 
-                    input.value = val + 1; 
-                    this.closest('form').submit(); 
-                }
-            });
-        });
-        document.querySelectorAll('.qty-input').forEach(function (input) {
-            input.addEventListener('change', function () {
-                this.closest('form').submit();
-            });
-        });
+        })();
     </script>
 }

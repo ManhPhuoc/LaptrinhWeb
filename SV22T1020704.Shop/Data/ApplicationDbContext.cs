@@ -16,6 +16,8 @@ namespace SV22T1020704.Shop.Data
         // === DbSets ===
         public DbSet<Category> Categories { get; set; }
         public DbSet<Product> Products { get; set; }
+        public DbSet<ProductPhoto> ProductPhotos { get; set; }
+        public DbSet<ProductAttribute> ProductAttributes { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
 
@@ -33,6 +35,24 @@ namespace SV22T1020704.Shop.Data
 
                 entity.HasIndex(p => p.CategoryId);
                 entity.HasIndex(p => p.ProductName);
+            });
+
+            // ===== Product → ProductPhoto (1:N) =====
+            builder.Entity<ProductPhoto>(entity =>
+            {
+                entity.HasOne(pp => pp.Product)
+                      .WithMany(p => p.Photos)
+                      .HasForeignKey(pp => pp.ProductId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            // ===== Product → ProductAttribute (1:N) =====
+            builder.Entity<ProductAttribute>(entity =>
+            {
+                entity.HasOne(pa => pa.Product)
+                      .WithMany(p => p.Attributes)
+                      .HasForeignKey(pa => pa.ProductId)
+                      .OnDelete(DeleteBehavior.Cascade);
             });
 
             // ===== Order → OrderDetail (1:N) =====

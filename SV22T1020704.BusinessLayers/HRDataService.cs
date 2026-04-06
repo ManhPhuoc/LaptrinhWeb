@@ -1,4 +1,4 @@
-﻿using SV22T1020704.DataLayers.Interfaces;
+using SV22T1020704.DataLayers.Interfaces;
 using SV22T1020704.DataLayers.SQLServer;
 using SV22T1020704.Models.Common;
 using SV22T1020704.Models.HR;
@@ -120,6 +120,17 @@ namespace SV22T1020704.BusinessLayers
         public static async Task<bool> ValidateEmployeeEmailAsync(string email, int employeeID = 0)
         {
             return await employeeDB.ValidateEmailAsync(email, employeeID);
+        }
+
+        /// <summary>
+        /// Cập nhật danh sách quyền cho nhân viên
+        /// </summary>
+        /// <param name="employeeID"></param>
+        /// <param name="roleNames"></param>
+        /// <returns></returns>
+        public static async Task<bool> UpdateRolesAsync(int employeeID, string roleNames)
+        {
+            return await employeeDB.UpdateRolesAsync(employeeID, roleNames);
         }
 
         #endregion

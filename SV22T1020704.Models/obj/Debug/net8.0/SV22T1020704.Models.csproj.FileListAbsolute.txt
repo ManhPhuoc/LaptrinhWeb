@@ -9,3 +9,4 @@ D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\SV22T1020704.Mo
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\refint\SV22T1020704.Models.dll
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\SV22T1020704.Models.pdb
 D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\ref\SV22T1020704.Models.dll
+d:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\SV22T1020704.Models.sourcelink.json

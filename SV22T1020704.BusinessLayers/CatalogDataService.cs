@@ -1,4 +1,4 @@
-﻿using SV22T1020704.DataLayers.Interfaces;
+using SV22T1020704.DataLayers.Interfaces;
 using SV22T1020704.DataLayers.SQLServer;
 using SV22T1020704.Models.Catalog;
 using SV22T1020704.Models.Common;
@@ -289,6 +289,11 @@ namespace SV22T1020704.BusinessLayers
             var input = new PaginationSearchInput() { Page = 1, PageSize = 1000, SearchValue = searchValue };
             var task = categoryDB.ListAsync(input);
             return task.Result.DataItems;
+        }
+
+        public static Category? GetCategory(int categoryID)
+        {
+            return categoryDB.GetAsync(categoryID).Result;
         }
 
         #endregion

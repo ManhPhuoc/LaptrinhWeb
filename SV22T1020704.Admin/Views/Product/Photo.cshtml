@@ -1,25 +1,101 @@
-﻿@model SV22T1020704.Models.Catalog.ProductPhoto
-<div class="card card-info">
-    <div class="card-header"><h3 class="card-title">@ViewBag.Title</h3></div>
-    <form action="~/Product/SavePhoto" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="ProductID" value="@Model.ProductID" />
-        <div class="card-body">
-            <div class="form-group mb-3">
-                <label>Chọn file ảnh:</label>
-                <input type="file" class="form-control" name="uploadPhoto" />
+@model SV22T1020704.Models.Catalog.ProductPhoto
+@{
+    // Title is set in the Controller
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card card-outline card-info shadow-sm">
+            <div class="card-header bg-white border-bottom py-3">
+                <h5 class="card-title mb-0 fw-bold text-info">
+                    <i class="bi bi-image-fill me-2"></i>
+                    @ViewBag.Title
+                </h5>
             </div>
-            <div class="form-group mb-3">
-                <label>Thứ tự hiển thị:</label>
-                <input type="number" class="form-control" name="DisplayOrder" value="@Model.DisplayOrder" />
-            </div>
-            <div class="form-check">
-                <input type="checkbox" class="form-check-input" name="IsHidden" @(Model.IsHidden ? "checked" : "")>
-                <label class="form-check-label">Ẩn ảnh này</label>
+
+            <div class="card-body py-4">
+                <form asp-action="SavePhoto" asp-controller="Product" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ProductID" />
+                    <input type="hidden" asp-for="PhotoID" />
+                    <input type="hidden" asp-for="Photo" />
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger bg-danger-subtle text-danger border-0 small mb-4">
+                            <div asp-validation-summary="All"></div>
+                        </div>
+                    }
+
+                    <div class="row mb-4">
+                        <label class="col-sm-2 col-form-label fw-semibold text-secondary small text-uppercase pt-0">Chọn file ảnh</label>
+                        <div class="col-sm-10">
+                            <input type="file" class="form-control" name="uploadPhoto" 
+                                   accept="image/*" onchange="previewImage(this)" />
+                            
+                            <div class="mt-4 text-center p-3 bg-light rounded-3 border border-dashed" 
+                                 style="max-width: 280px;">
+                                <img id="imgPreview"
+                                     src="@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{Model.Photo}"))"
+                                     class="img-fluid rounded shadow-sm"
+                                     style="max-height: 200px; object-fit: contain;" />
+                                <div class="mt-2 small text-muted fst-italic">Xem trước ảnh</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <label class="col-sm-2 col-form-label fw-semibold text-secondary small text-uppercase">Mô tả ảnh</label>
+                        <div class="col-sm-10">
+                            <input type="text" class="form-control px-3" asp-for="Description" 
+                                   placeholder="Ví dụ: Ảnh mặt trước, Ảnh chi tiết..." />
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <label class="col-sm-2 col-form-label fw-semibold text-secondary small text-uppercase">Thứ tự hiển thị</label>
+                        <div class="col-sm-2">
+                            <input type="number" class="form-control px-3" asp-for="DisplayOrder" min="1" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-sm-10 offset-sm-2">
+                            <div class="form-check form-switch pt-1">
+                                <input class="form-check-input" type="checkbox" asp-for="IsHidden" id="IsHidden" />
+                                <label class="form-check-label text-dark" for="IsHidden">
+                                    Ẩn ảnh này khỏi khách hàng
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5 pt-3 border-top">
+                        <div class="col-12 text-end">
+                            <a href="~/Product/Edit/@Model.ProductID" class="btn btn-link text-secondary text-decoration-none me-3">
+                                <i class="bi bi-x-lg me-1"></i>Hủy bỏ
+                            </a>
+                            <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">
+                                <i class="bi bi-save me-2"></i>Lưu thông tin
+                            </button>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
-        <div class="card-footer">
-            <button type="submit" class="btn btn-primary">Lưu ảnh</button>
-            <a href="~/Product/Detail/@Model.ProductID" class="btn btn-default">Quay lại</a>
-        </div>
-    </form>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $('#imgPreview').attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+}

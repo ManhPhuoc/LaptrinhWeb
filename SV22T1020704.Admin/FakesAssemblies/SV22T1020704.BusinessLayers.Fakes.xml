@@ -49,6 +49,9 @@
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetCategoryAsyncInt32">
             <summary>Sets the Shim of CatalogDataService.GetCategoryAsync(Int32 categoryID)</summary>
         </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetCategoryInt32">
+            <summary>Sets the Shim of CatalogDataService.GetCategory(Int32 categoryID)</summary>
+        </member>
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetPhotoAsyncInt64">
             <summary>Sets the Shim of CatalogDataService.GetPhotoAsync(Int64 photoID)</summary>
         </member>
@@ -205,6 +208,9 @@
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.UpdateEmployeeAsyncEmployee">
             <summary>Sets the Shim of HRDataService.UpdateEmployeeAsync(Employee data)</summary>
         </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.UpdateRolesAsyncInt32String">
+            <summary>Sets the Shim of HRDataService.UpdateRolesAsync(Int32 employeeID, String roleNames)</summary>
+        </member>
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.ValidateEmployeeEmailAsyncStringInt32">
             <summary>Sets the Shim of HRDataService.ValidateEmployeeEmailAsync(String email, Int32 employeeID)</summary>
         </member>
@@ -249,6 +255,9 @@
         </member>
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.GetSupplierAsyncInt32">
             <summary>Sets the Shim of PartnerDataService.GetSupplierAsync(Int32 supplierID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.GetSupplierInt32">
+            <summary>Sets the Shim of PartnerDataService.GetSupplier(Int32 supplierID)</summary>
         </member>
         <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.IsUsedCustomerAsyncInt32">
             <summary>Sets the Shim of PartnerDataService.IsUsedCustomerAsync(Int32 customerID)</summary>

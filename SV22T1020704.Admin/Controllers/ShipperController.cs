@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using SV22T1020704.Admin;
 using SV22T1020704.BusinessLayers;
 using SV22T1020704.Models.Common;
 using SV22T1020704.Models.Partner;
@@ -9,6 +11,8 @@ namespace SV22T1020704.Admin.Controllers
     /// <summary>
     /// Các chức năng liên quan đến người giao hàng
     /// </summary>
+    /// 
+    [Authorize(Roles = $"{WebUserRoles.Administrator}")]
     public class ShipperController : Controller
     {
         public const int PAGESIZE = 20;

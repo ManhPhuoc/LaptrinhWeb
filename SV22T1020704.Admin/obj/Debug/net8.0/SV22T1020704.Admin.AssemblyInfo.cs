@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SV22T1020704.Admin")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2a9aeb78dfb545fbb17f63673933a8fc79d72a2f")]
 [assembly: System.Reflection.AssemblyProductAttribute("SV22T1020704.Admin")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SV22T1020704.Admin")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

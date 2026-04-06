@@ -177,8 +177,7 @@ namespace SV22T1020704.Shop.Services
         /// </summary>
         public async Task ClearCartAsync(string userId)
         {
-            var key = $"{CartSessionKey}_{userId}";
-            Session.Remove(key);
+            SaveCartToSession(userId, new List<SessionCartItem>());
             await Task.CompletedTask;
         }
 

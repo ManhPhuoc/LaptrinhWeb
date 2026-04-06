@@ -1,0 +1,123 @@
+﻿@model SV22T1020704.Models.Catalog.Product
+@{
+    // Thiết lập tiêu đề trang nếu chưa có từ Controller
+    ViewBag.Title = (Model.ProductID == 0) ? "Bổ sung mặt hàng" : "Cập nhật mặt hàng";
+}
+
+@section PageToolBar {
+    <button type="submit" form="formEdit" class="btn btn-primary">
+        <i class="bi bi-save"></i>
+        Lưu dữ liệu
+    </button>
+
+    <a href="~/Product" class="btn btn-secondary ms-1">
+        <i class="bi bi-arrow-left"></i>
+        Quay lại
+    </a>
+}
+
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="card card-primary card-outline">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-box-seam me-2"></i>
+                    Thông tin mặt hàng
+                </h5>
+            </div>
+
+            <div class="card-body">
+                @* Lưu ý: Thêm action để biết form sẽ gửi về đâu, và enctype để upload ảnh *@
+                <form id="formEdit" action="~/Product/SaveData" method="post" enctype="multipart/form-data">
+                    
+                    @* Quan trọng: Hidden ID để biết đang thêm mới hay cập nhật *@
+                    <input type="hidden" asp-for="ProductID" />
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Tên mặt hàng</label>
+                        <div class="col-sm-9">
+                            <input type="text" class="form-control" asp-for="ProductName"
+                                   placeholder="Nhập tên mặt hàng" autofocus />
+                            <span asp-validation-for="ProductName" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Loại hàng</label>
+                        <div class="col-sm-3">
+                            <select class="form-select" asp-for="CategoryID">
+                                <option value="0">-- Chọn loại hàng --</option>
+                                @foreach (var item in SV22T1020704.BusinessLayers.CatalogDataService.ListCategories(""))
+                                {
+                                    <option value="@item.CategoryID">@item.CategoryName</option>
+                                }
+                            </select>
+                        </div>
+
+                        <label class="col-sm-2 col-form-label text-end">Nhà cung cấp</label>
+                        <div class="col-sm-4">
+                            <select class="form-select" asp-for="SupplierID">
+                                <option value="0">-- Chọn nhà cung cấp --</option>
+                                @foreach (var item in SV22T1020704.BusinessLayers.PartnerDataService.ListSuppliers(""))
+                                {
+                                    <option value="@item.SupplierID">@item.SupplierName</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Đơn vị tính</label>
+                        <div class="col-sm-3">
+                            <input type="text" class="form-control" asp-for="Unit" placeholder="cái, hộp, kg..." />
+                        </div>
+
+                        <label class="col-sm-2 col-form-label text-end">Giá</label>
+                        <div class="col-sm-4">
+                            <input type="text" class="form-control money-input" asp-for="Price" />
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Trạng thái</label>
+                        <div class="col-sm-9">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" asp-for="IsSelling" id="IsSelling" />
+                                <label class="form-check-label" for="IsSelling">
+                                    Mặt hàng này đang được bày bán
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Ảnh đại diện</label>
+                        <div class="col-sm-9">
+                            @* Input ẩn để giữ tên ảnh cũ nếu không chọn ảnh mới *@
+                            <input type="hidden" asp-for="Photo" />
+                            
+                            <input type="file" name="uploadPhoto" class="form-control"
+                                   accept="image/*" onchange="previewImage(this)" />
+                            
+                            <div class="mt-2 text-center border p-2 bg-light" style="width: 180px;">
+                                <img id="imgPreview"
+                                     src="@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/products/nophoto.png") : Url.Content($"~/images/products/{Model.Photo}"))"
+                                     class="img-fluid"
+                                     style="max-height: 160px;" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <label class="col-sm-3 col-form-label">Mô tả</label>
+                        <div class="col-sm-9">
+                            <textarea class="form-control" rows="3" asp-for="ProductDescription"
+                                      placeholder="Nhập mô tả chi tiết mặt hàng"></textarea>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

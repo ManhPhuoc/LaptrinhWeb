@@ -1,0 +1,12 @@
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.BusinessLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.BusinessLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.BusinessLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.BusinessLayers\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.Models\obj\Debug\net8.0\staticwebassets.build.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\staticwebassets.build.json

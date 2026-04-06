@@ -1,0 +1,147 @@
+@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+<div class="space-y-8">
+    <div class="flex items-center space-x-3">
+        <div class="bg-brand/10 p-3 rounded-2xl">
+            <i data-lucide="credit-card" class="w-8 h-8 text-brand"></i>
+        </div>
+        <h1 class="text-3xl font-black tracking-tight text-ui-text">Thanh toán đơn hàng</h1>
+    </div>
+
+    <form asp-area="Customer" asp-controller="Order" asp-action="Checkout" method="post" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- DELIVERY INFO -->
+        <div class="lg:col-span-7 space-y-6">
+            <div class="bg-white rounded-3xl border border-ui-border shadow-xl overflow-hidden">
+                <div class="px-8 py-6 border-b border-ui-border flex items-center justify-between bg-gray-50/50">
+                    <h3 class="text-xl font-black text-ui-text flex items-center">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand mr-2"></i> Thông tin giao hàng
+                    </h3>
+                </div>
+                <div class="p-8 md:p-10 space-y-6">
+                    <!-- Full Name -->
+                    <div class="space-y-2">
+                        <label asp-for="ReceiverName" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Họ và Tên người nhận</label>
+                        <div class="relative group">
+                            <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <input asp-for="ReceiverName" 
+                                   class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none" 
+                                   placeholder="Ví dụ: Nguyễn Văn A..." />
+                        </div>
+                        <span asp-validation-for="ReceiverName" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="space-y-2">
+                        <label asp-for="ReceiverPhone" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Số điện thoại giao hàng</label>
+                        <div class="relative group">
+                            <i data-lucide="phone" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <input asp-for="ReceiverPhone" type="tel"
+                                   class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none" 
+                                   placeholder="Ví dụ: 0912345678..." />
+                        </div>
+                        <span asp-validation-for="ReceiverPhone" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="DeliveryProvince" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Tỉnh / Thành phố</label>
+                        <div class="relative group">
+                            <i data-lucide="building-2" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <input asp-for="DeliveryProvince" 
+                                   class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none" 
+                                   placeholder="Ví dụ: Hà Nội, TP. Hồ Chí Minh..." />
+                        </div>
+                        <span asp-validation-for="DeliveryProvince" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="DeliveryAddress" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Địa chỉ chi tiết</label>
+                        <div class="relative group">
+                            <i data-lucide="home" class="absolute left-4 top-5 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <textarea asp-for="DeliveryAddress" rows="3"
+                                      class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none resize-none" 
+                                      placeholder="Số nhà, tên đường, phường/xã..."></textarea>
+                        </div>
+                        <span asp-validation-for="DeliveryAddress" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label asp-for="Notes" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Ghi chú đơn hàng (Tùy chọn)</label>
+                        <div class="relative group">
+                            <i data-lucide="message-square" class="absolute left-4 top-5 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <textarea asp-for="Notes" rows="2"
+                                      class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none resize-none" 
+                                      placeholder="Lời nhắn cho người bán hoặc shipper..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <aside class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl border border-ui-border shadow-2xl p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16"></div>
+                
+                <h3 class="text-xl font-black mb-6 flex items-center relative">
+                    <i data-lucide="receipt" class="w-6 h-6 text-brand mr-2"></i> Tóm tắt đơn hàng
+                </h3>
+
+                <div class="space-y-4 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar mb-8">
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="flex items-center space-x-4 p-3 rounded-2xl bg-gray-50/50 border border-ui-border/50 group">
+                            <div class="w-12 h-12 flex-shrink-0 bg-white rounded-xl overflow-hidden border border-ui-border overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="@item.ProductName" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="flex-grow min-w-0">
+                                <p class="text-xs font-bold text-ui-text truncate">@item.ProductName</p>
+                                <p class="text-[10px] font-bold text-ui-muted uppercase tracking-tighter">
+                                    @item.Price.ToString("N0")đ × @item.Quantity
+                                </p>
+                            </div>
+                            <div class="text-xs font-black text-ui-text whitespace-nowrap">
+                                @item.TotalPrice.ToString("N0")đ
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="space-y-4 pt-6 border-t border-ui-border relative">
+                    <div class="flex justify-between items-baseline mb-6">
+                        <span class="font-black text-ui-muted uppercase tracking-tighter">Tổng thanh toán</span>
+                        <span class="text-3xl font-black text-brand tracking-tighter">@Model.TotalAmount.ToString("N0")đ</span>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full !py-4 shadow-xl shadow-brand/30 text-lg">
+                        <i data-lucide="check-circle" class="w-5 h-5 mr-3"></i> Đặt hàng ngay
+                    </button>
+                    
+                    <a asp-area="Customer" asp-controller="Cart" asp-action="Index"
+                       class="inline-flex w-full items-center justify-center px-6 py-4 text-sm font-bold border-2 border-ui-border rounded-xl hover:bg-ui-bg transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Quay lại giỏ hàng
+                    </a>
+                </div>
+            </div>
+            
+            <div class="bg-brand/5 rounded-2xl p-6 border border-brand/10">
+                <div class="flex space-x-4">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-brand"></i>
+                    <div>
+                        <p class="text-xs font-black text-brand uppercase tracking-widest mb-1">Thanh toán an toàn</p>
+                        <p class="text-[10px] font-medium text-brand/70 leading-relaxed italic">Thông tin của bạn được mã hóa an toàn 256-bit theo tiêu chuẩn quốc tế.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        lucide.createIcons();
+    </script>
+}

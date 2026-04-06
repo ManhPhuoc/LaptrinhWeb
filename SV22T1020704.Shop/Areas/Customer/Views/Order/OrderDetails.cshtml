@@ -1,0 +1,148 @@
+@model OrderViewModel
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.OrderId}";
+}
+
+<!-- BREADCRUMB -->
+<nav class="flex mb-8 text-sm font-medium" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+            <a asp-area="Customer" asp-controller="Order" asp-action="OrderHistory" class="inline-flex items-center text-ui-muted hover:text-brand transition-colors">
+                <i data-lucide="receipt" class="w-4 h-4 mr-2"></i> Đơn hàng
+            </a>
+        </li>
+        <li>
+            <div class="flex items-center">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-ui-muted mx-1"></i>
+                <span class="text-ui-text font-bold ml-1 md:ml-2">#@Model.OrderId</span>
+            </div>
+        </li>
+    </ol>
+</nav>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- ORDER SUMMARY SIDEBAR -->
+    <aside class="lg:col-span-4 space-y-6">
+        <div class="bg-white rounded-3xl border border-ui-border shadow-xl p-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand/5 rounded-full -mr-16 -mt-16"></div>
+            
+            <h3 class="text-xl font-black mb-6 flex items-center relative">
+                <i data-lucide="info" class="w-6 h-6 text-brand mr-2"></i> Thông tin đơn hàng
+            </h3>
+
+            <div class="space-y-6 relative">
+                <div class="flex justify-between items-start border-b border-ui-border pb-4">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-ui-muted mb-1">Mã đơn hàng</p>
+                        <p class="font-black text-lg text-ui-text">#@Model.OrderId</p>
+                    </div>
+                    <div class="text-right">
+                        @{
+                            string statusClass = Model.StatusText switch {
+                                "Đang chờ duyệt" => "bg-amber-100 text-amber-600 border-amber-200",
+                                "Đã duyệt" => "bg-blue-100 text-blue-600 border-blue-200",
+                                "Đang giao hàng" => "bg-sky-100 text-sky-600 border-sky-200",
+                                "Đã giao hàng" => "bg-emerald-100 text-emerald-600 border-emerald-200",
+                                "Đã hủy" => "bg-red-100 text-red-600 border-red-200",
+                                _ => "bg-gray-100 text-gray-600 border-gray-200"
+                            };
+                        }
+                        <span class="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter border @statusClass">
+                            @Model.StatusText
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-ui-muted mb-2">Ngày đặt hàng</p>
+                    <p class="text-sm font-bold text-ui-text">@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+                </div>
+
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-ui-muted mb-2">Địa chỉ giao hàng</p>
+                    <p class="text-sm font-bold text-ui-text leading-relaxed">@Model.DeliveryAddress</p>
+                    <p class="text-xs text-ui-muted font-bold mt-1 uppercase italic">@Model.DeliveryProvince</p>
+                </div>
+
+                <div class="pt-6 border-t border-ui-border">
+                    <div class="flex justify-between items-baseline mb-4">
+                        <span class="font-black text-ui-muted uppercase tracking-tighter">Tổng thanh toán</span>
+                        <span class="text-3xl font-black text-brand">@Model.TotalAmount.ToString("N0")đ</span>
+                    </div>
+                    
+                    <a asp-action="OrderHistory" class="inline-flex w-full items-center justify-center px-6 py-4 text-sm font-bold border-2 border-ui-border rounded-xl hover:bg-ui-bg transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Quay lại danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ORDER ITEMS MAIN -->
+    <main class="lg:col-span-8">
+        <div class="bg-white rounded-3xl border border-ui-border shadow-sm overflow-hidden">
+            <div class="px-8 py-6 border-b border-ui-border bg-gray-50/50">
+                <h3 class="text-lg font-black text-ui-text flex items-center">
+                    <i data-lucide="package" class="w-5 h-5 text-brand mr-2 opacity-50"></i> Sản phẩm trong đơn hàng
+                </h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50/20 border-b border-ui-border">
+                        <tr>
+                            <th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-ui-muted">Sản phẩm</th>
+                            <th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-ui-muted text-center">Đơn giá</th>
+                            <th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-ui-muted text-center">Số lượng</th>
+                            <th class="px-8 py-4 text-[10px] font-black uppercase tracking-widest text-ui-muted text-right">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ui-border">
+                        @foreach (var item in Model.OrderDetails)
+                        {
+                            <tr class="group hover:bg-gray-50/30 transition-colors">
+                                <td class="px-8 py-6">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-16 h-16 flex-shrink-0 bg-gray-50 rounded-xl overflow-hidden border border-ui-border">
+                                            @if (!string.IsNullOrEmpty(item.Photo))
+                                            {
+                                                <img src="@item.Photo" alt="@item.ProductName" class="w-full h-full object-cover" />
+                                            }
+                                            else
+                                            {
+                                                <div class="w-full h-full flex items-center justify-center text-gray-300">
+                                                    <i data-lucide="image" class="w-6 h-6"></i>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="font-bold text-ui-text line-clamp-1">@item.ProductName</div>
+                                    </div>
+                                </td>
+                                <td class="px-8 py-6 text-center text-sm font-bold text-ui-muted">
+                                    @item.UnitPrice.ToString("N0")đ
+                                </td>
+                                <td class="px-8 py-6 text-center text-sm font-black text-ui-text">
+                                    @item.Quantity
+                                </td>
+                                <td class="px-8 py-6 text-right text-sm font-black text-brand">
+                                    @item.TotalPrice.ToString("N0")đ
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="bg-gray-50/50 border-t border-ui-border">
+                        <tr>
+                            <td colspan="3" class="px-8 py-6 text-right font-black text-ui-muted uppercase tracking-widest text-xs">Tổng cộng</td>
+                            <td class="px-8 py-6 text-right font-black text-2xl text-brand">@Model.TotalAmount.ToString("N0")đ</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        lucide.createIcons();
+    </script>
+}

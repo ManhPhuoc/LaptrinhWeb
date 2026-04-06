@@ -1,0 +1,419 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>SV22T1020704.BusinessLayers.Fakes</name>
+    </assembly>
+    <members>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.CatalogDataService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.AddAttributeAsyncProductAttribute">
+            <summary>Sets the Shim of CatalogDataService.AddAttributeAsync(ProductAttribute data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.AddCategoryAsyncCategory">
+            <summary>Sets the Shim of CatalogDataService.AddCategoryAsync(Category data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.AddPhotoAsyncProductPhoto">
+            <summary>Sets the Shim of CatalogDataService.AddPhotoAsync(ProductPhoto data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.AddProductAsyncProduct">
+            <summary>Sets the Shim of CatalogDataService.AddProductAsync(Product data)</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.DeleteAttributeAsyncInt64">
+            <summary>Sets the Shim of CatalogDataService.DeleteAttributeAsync(Int64 attributeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.DeleteCategoryAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.DeleteCategoryAsync(Int32 categoryID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.DeletePhotoAsyncInt64">
+            <summary>Sets the Shim of CatalogDataService.DeletePhotoAsync(Int64 photoID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.DeleteProductAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.DeleteProductAsync(Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetAttributeAsyncInt64">
+            <summary>Sets the Shim of CatalogDataService.GetAttributeAsync(Int64 attributeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetCategoryAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.GetCategoryAsync(Int32 categoryID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetPhotoAsyncInt64">
+            <summary>Sets the Shim of CatalogDataService.GetPhotoAsync(Int64 photoID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.GetProductAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.GetProductAsync(Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.IsUsedCategoryAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.IsUsedCategoryAsync(Int32 categoryID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.IsUsedProductAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.IsUsedProductAsync(Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.ListAttributesAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.ListAttributesAsync(Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.ListCategoriesAsyncPaginationSearchInput">
+            <summary>Sets the Shim of CatalogDataService.ListCategoriesAsync(PaginationSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.ListCategoriesString">
+            <summary>Sets the Shim of CatalogDataService.ListCategories(String searchValue)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.ListPhotosAsyncInt32">
+            <summary>Sets the Shim of CatalogDataService.ListPhotosAsync(Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.ListProductsAsyncProductSearchInput">
+            <summary>Sets the Shim of CatalogDataService.ListProductsAsync(ProductSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.StaticConstructor">
+            <summary>Sets the Shim of CatalogDataService.CatalogDataService()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.UpdateAttributeAsyncProductAttribute">
+            <summary>Sets the Shim of CatalogDataService.UpdateAttributeAsync(ProductAttribute data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.UpdateCategoryAsyncCategory">
+            <summary>Sets the Shim of CatalogDataService.UpdateCategoryAsync(Category data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.UpdatePhotoAsyncProductPhoto">
+            <summary>Sets the Shim of CatalogDataService.UpdatePhotoAsync(ProductPhoto data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimCatalogDataService.UpdateProductAsyncProduct">
+            <summary>Sets the Shim of CatalogDataService.UpdateProductAsync(Product data)</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimClass1">
+            <summary>Shim type of SV22T1020704.BusinessLayers.Class1</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimClass1.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimClass1.#ctor(SV22T1020704.BusinessLayers.Class1)">
+            <summary>Initializes a new shim for the given instance</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimClass1.AllInstances">
+            <summary>Define shims for all instances members</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimClass1.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimClass1.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimClass1.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimClass1.Constructor">
+            <summary>Sets the Shim of Class1.Class1(Class1 this)</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration">
+            <summary>Shim type of SV22T1020704.BusinessLayers.Configuration</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.#ctor(SV22T1020704.BusinessLayers.Configuration)">
+            <summary>Initializes a new shim for the given instance</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.AllInstances">
+            <summary>Define shims for all instances members</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.ConnectionStringGet">
+            <summary>Sets the Shim of Configuration.get_ConnectionString()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.Constructor">
+            <summary>Sets the Shim of Configuration.Configuration(Configuration this)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.InitializeString">
+            <summary>Sets the Shim of Configuration.Initialize(String connectionString)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimConfiguration.StaticConstructor">
+            <summary>Sets the Shim of Configuration.Configuration()</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.DictionaryDataService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.ListProvincesAsync">
+            <summary>Sets the Shim of DictionaryDataService.ListProvincesAsync()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimDictionaryDataService.StaticConstructor">
+            <summary>Sets the Shim of DictionaryDataService.DictionaryDataService()</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.HRDataService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.AddEmployeeAsyncEmployee">
+            <summary>Sets the Shim of HRDataService.AddEmployeeAsync(Employee data)</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.DeleteEmployeeAsyncInt32">
+            <summary>Sets the Shim of HRDataService.DeleteEmployeeAsync(Int32 employeeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.GetEmployeeAsyncInt32">
+            <summary>Sets the Shim of HRDataService.GetEmployeeAsync(Int32 employeeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.IsUsedEmployeeAsyncInt32">
+            <summary>Sets the Shim of HRDataService.IsUsedEmployeeAsync(Int32 employeeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.ListEmployeesAsyncPaginationSearchInput">
+            <summary>Sets the Shim of HRDataService.ListEmployeesAsync(PaginationSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.StaticConstructor">
+            <summary>Sets the Shim of HRDataService.HRDataService()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.UpdateEmployeeAsyncEmployee">
+            <summary>Sets the Shim of HRDataService.UpdateEmployeeAsync(Employee data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimHRDataService.ValidateEmployeeEmailAsyncStringInt32">
+            <summary>Sets the Shim of HRDataService.ValidateEmployeeEmailAsync(String email, Int32 employeeID)</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.PartnerDataService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.AddCustomerAsyncCustomer">
+            <summary>Sets the Shim of PartnerDataService.AddCustomerAsync(Customer data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.AddShipperAsyncShipper">
+            <summary>Sets the Shim of PartnerDataService.AddShipperAsync(Shipper data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.AddSupplierAsyncSupplier">
+            <summary>Sets the Shim of PartnerDataService.AddSupplierAsync(Supplier data)</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.DeleteCustomerAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.DeleteCustomerAsync(Int32 customerID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.DeleteShipperAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.DeleteShipperAsync(Int32 shipperID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.DeleteSupplierAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.DeleteSupplierAsync(Int32 supplierID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.GetCustomerAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.GetCustomerAsync(Int32 customerID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.GetShipperAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.GetShipperAsync(Int32 shipperID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.GetSupplierAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.GetSupplierAsync(Int32 supplierID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.IsUsedCustomerAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.IsUsedCustomerAsync(Int32 customerID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.IsUsedShipperAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.IsUsedShipperAsync(Int32 shipperID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.IsUsedSupplierAsyncInt32">
+            <summary>Sets the Shim of PartnerDataService.IsUsedSupplierAsync(Int32 supplierID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.ListCustomersAsyncPaginationSearchInput">
+            <summary>Sets the Shim of PartnerDataService.ListCustomersAsync(PaginationSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.ListShippersAsyncPaginationSearchInput">
+            <summary>Sets the Shim of PartnerDataService.ListShippersAsync(PaginationSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.ListSuppliersAsyncPaginationSearchInput">
+            <summary>Sets the Shim of PartnerDataService.ListSuppliersAsync(PaginationSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.ListSuppliersString">
+            <summary>Sets the Shim of PartnerDataService.ListSuppliers(String searchValue)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.StaticConstructor">
+            <summary>Sets the Shim of PartnerDataService.PartnerDataService()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.UpdateCustomerAsyncCustomer">
+            <summary>Sets the Shim of PartnerDataService.UpdateCustomerAsync(Customer data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.UpdateShipperAsyncShipper">
+            <summary>Sets the Shim of PartnerDataService.UpdateShipperAsync(Shipper data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.UpdateSupplierAsyncSupplier">
+            <summary>Sets the Shim of PartnerDataService.UpdateSupplierAsync(Supplier data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimPartnerDataService.ValidateCustomerEmailAsyncStringInt32">
+            <summary>Sets the Shim of PartnerDataService.ValidateCustomerEmailAsync(String email, Int32 customerID)</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.SalesDataService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.AcceptOrderAsyncInt32Int32">
+            <summary>Sets the Shim of SalesDataService.AcceptOrderAsync(Int32 orderID, Int32 employeeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.AddDetailAsyncOrderDetail">
+            <summary>Sets the Shim of SalesDataService.AddDetailAsync(OrderDetail data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.AddOrderAsyncOrder">
+            <summary>Sets the Shim of SalesDataService.AddOrderAsync(Order data)</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.CancelOrderAsyncInt32">
+            <summary>Sets the Shim of SalesDataService.CancelOrderAsync(Int32 orderID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.CompleteOrderAsyncInt32">
+            <summary>Sets the Shim of SalesDataService.CompleteOrderAsync(Int32 orderID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.DeleteDetailAsyncInt32Int32">
+            <summary>Sets the Shim of SalesDataService.DeleteDetailAsync(Int32 orderID, Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.DeleteOrderAsyncInt32">
+            <summary>Sets the Shim of SalesDataService.DeleteOrderAsync(Int32 orderID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.GetDetailAsyncInt32Int32">
+            <summary>Sets the Shim of SalesDataService.GetDetailAsync(Int32 orderID, Int32 productID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.GetOrderAsyncInt32">
+            <summary>Sets the Shim of SalesDataService.GetOrderAsync(Int32 orderID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.ListDetailsAsyncInt32">
+            <summary>Sets the Shim of SalesDataService.ListDetailsAsync(Int32 orderID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.ListOrdersAsyncOrderSearchInput">
+            <summary>Sets the Shim of SalesDataService.ListOrdersAsync(OrderSearchInput input)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.RejectOrderAsyncInt32Int32">
+            <summary>Sets the Shim of SalesDataService.RejectOrderAsync(Int32 orderID, Int32 employeeID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.ShipOrderAsyncInt32Int32">
+            <summary>Sets the Shim of SalesDataService.ShipOrderAsync(Int32 orderID, Int32 shipperID)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.StaticConstructor">
+            <summary>Sets the Shim of SalesDataService.SalesDataService()</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.UpdateDetailAsyncOrderDetail">
+            <summary>Sets the Shim of SalesDataService.UpdateDetailAsync(OrderDetail data)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimSalesDataService.UpdateOrderAsyncOrder">
+            <summary>Sets the Shim of SalesDataService.UpdateOrderAsync(Order data)</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService">
+            <summary>Shim type of SV22T1020704.BusinessLayers.UserAccountService</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.#ctor">
+            <summary>Initializes a new shim instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.AuthorizeCustomerAsyncStringString">
+            <summary>Sets the Shim of UserAccountService.AuthorizeCustomerAsync(String userName, String password)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.AuthorizeEmployeeAsyncStringString">
+            <summary>Sets the Shim of UserAccountService.AuthorizeEmployeeAsync(String userName, String password)</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.BehaveAsCurrent">
+            <summary>Assigns the &apos;Current&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.BehaveAsNotImplemented">
+            <summary>Assigns the &apos;NotImplemented&apos; behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.Behavior">
+            <summary>Assigns the behavior for all methods of the shimmed type</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.ChangePasswordCustomerAsyncStringString">
+            <summary>Sets the Shim of UserAccountService.ChangePasswordCustomerAsync(String userName, String password)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.ChangePasswordEmployeeAsyncStringString">
+            <summary>Sets the Shim of UserAccountService.ChangePasswordEmployeeAsync(String userName, String password)</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.ShimUserAccountService.StaticConstructor">
+            <summary>Sets the Shim of UserAccountService.UserAccountService()</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.StubClass1">
+            <summary>Stub type of SV22T1020704.BusinessLayers.Class1</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.StubClass1.#ctor">
+            <summary>Initializes a new instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubClass1.CallBase">
+            <summary>Gets or sets a value that indicates if the base method should be called instead of the fallback behavior</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.StubClass1.InitializeStub">
+            <summary>Initializes a new instance of type StubClass1</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubClass1.InstanceBehavior">
+            <summary>Gets or sets the instance behavior.</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubClass1.InstanceObserver">
+            <summary>Gets or sets the instance observer.</summary>
+        </member>
+        <member name="T:SV22T1020704.BusinessLayers.Fakes.StubConfiguration">
+            <summary>Stub type of SV22T1020704.BusinessLayers.Configuration</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.StubConfiguration.#ctor">
+            <summary>Initializes a new instance</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubConfiguration.CallBase">
+            <summary>Gets or sets a value that indicates if the base method should be called instead of the fallback behavior</summary>
+        </member>
+        <member name="M:SV22T1020704.BusinessLayers.Fakes.StubConfiguration.InitializeStub">
+            <summary>Initializes a new instance of type StubConfiguration</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubConfiguration.InstanceBehavior">
+            <summary>Gets or sets the instance behavior.</summary>
+        </member>
+        <member name="P:SV22T1020704.BusinessLayers.Fakes.StubConfiguration.InstanceObserver">
+            <summary>Gets or sets the instance observer.</summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,15 @@
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\bin\Debug\net8.0\SV22T1020704.DataLayers.deps.json
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\bin\Debug\net8.0\SV22T1020704.DataLayers.dll
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\bin\Debug\net8.0\SV22T1020704.DataLayers.pdb
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\bin\Debug\net8.0\SV22T1020704.Models.dll
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\bin\Debug\net8.0\SV22T1020704.Models.pdb
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.csproj.AssemblyReference.cache
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.GeneratedMSBuildEditorConfig.editorconfig
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.AssemblyInfoInputs.cache
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.AssemblyInfo.cs
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.csproj.CoreCompileInputs.cache
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T102.2924E479.Up2Date
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.dll
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\refint\SV22T1020704.DataLayers.dll
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\SV22T1020704.DataLayers.pdb
+D:\LaptrinhWeb\SV22T1020704\SV22T1020704.DataLayers\obj\Debug\net8.0\ref\SV22T1020704.DataLayers.dll

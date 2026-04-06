@@ -1,0 +1,123 @@
+@model ProductDetailViewModel
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<!-- BREADCRUMB -->
+<nav class="flex mb-8 text-sm font-medium" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+            <a asp-area="Customer" asp-controller="Product" asp-action="Index" class="inline-flex items-center text-ui-muted hover:text-brand transition-colors">
+                <i data-lucide="package" class="w-4 h-4 mr-2"></i> Sản phẩm
+            </a>
+        </li>
+        <li>
+            <div class="flex items-center">
+                <i data-lucide="chevron-right" class="w-4 h-4 text-ui-muted mx-1"></i>
+                <span class="text-ui-text font-bold ml-1 md:ml-2">@Model.ProductName</span>
+            </div>
+        </li>
+    </ol>
+</nav>
+
+<div class="bg-white rounded-3xl border border-ui-border shadow-sm overflow-hidden">
+    <div class="p-6 md:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+            <!-- PRODUCT IMAGE -->
+            <div class="space-y-4">
+                <div class="aspect-square bg-gray-50 rounded-2xl overflow-hidden border border-ui-border group">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="@Model.ProductName"
+                         class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                </div>
+            </div>
+
+            <!-- PRODUCT INFO -->
+            <div class="flex flex-col">
+                <div class="mb-6">
+                    <span class="bg-brand/10 text-brand text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-lg border border-brand/20">
+                        @Model.CategoryName
+                    </span>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight text-ui-text mb-4 leading-tight">
+                    @Model.ProductName
+                </h1>
+
+                <div class="flex items-center space-x-4 mb-8">
+                    <div class="text-3xl md:text-5xl font-black text-brand tracking-tighter">
+                        @Model.Price.ToString("N0")đ
+                    </div>
+                    <div class="h-8 border-l border-ui-border"></div>
+                    <div class="text-ui-muted font-bold">
+                        Đơn vị: <span class="text-ui-text">@Model.Unit</span>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    @if (Model.IsSelling)
+                    {
+                        <div class="inline-flex items-center text-emerald-500 font-bold text-sm bg-emerald-50 px-4 py-2 rounded-xl border border-emerald-100">
+                            <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> Đang kinh doanh
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="inline-flex items-center text-red-500 font-bold text-sm bg-red-50 px-4 py-2 rounded-xl border border-red-100">
+                            <i data-lucide="x-circle" class="w-4 h-4 mr-2"></i> Ngừng kinh doanh
+                        </div>
+                    }
+                </div>
+
+                @if (Model.IsSelling)
+                {
+                    <form asp-area="Customer" asp-controller="Cart" asp-action="AddToCart" method="post"
+                          class="space-y-6 bg-gray-50 rounded-2xl p-6 border border-ui-border mb-8">
+                        <input type="hidden" name="productId" value="@Model.ProductId" />
+                        
+                        <div class="flex flex-wrap items-center gap-4">
+                            <div class="flex items-center bg-white rounded-xl p-1 border border-ui-border shadow-sm">
+                                <button type="button" onclick="changeQty(-1)" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-50 transition-all">
+                                    <i data-lucide="minus" class="w-4 h-4 text-brand"></i>
+                                </button>
+                                <input type="number" id="qtyInput" name="quantity" value="1" min="1" max="99"
+                                       class="w-16 bg-transparent text-center text-sm font-black focus:outline-none" />
+                                <button type="button" onclick="changeQty(1)" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-50 transition-all">
+                                    <i data-lucide="plus" class="w-4 h-4 text-brand"></i>
+                                </button>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary !px-10 !py-4 shadow-xl shadow-brand/30 text-lg flex-grow sm:flex-grow-0">
+                                <i data-lucide="shopping-cart" class="w-5 h-5 mr-3"></i> Thêm vào giỏ hàng
+                            </button>
+                        </div>
+                    </form>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.ProductDescription))
+                {
+                    <div class="pt-8 border-t border-ui-border">
+                        <h3 class="text-xs font-black uppercase tracking-widest text-ui-muted mb-4">Chi tiết sản phẩm</h3>
+                        <div class="prose prose-sm max-w-none text-ui-text/80 leading-relaxed italic">
+                            @Html.Raw(Model.ProductDescription)
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        lucide.createIcons();
+
+        function changeQty(delta) {
+            const input = document.getElementById('qtyInput');
+            let val = parseInt(input.value) || 1;
+            val += delta;
+            if (val < 1) val = 1;
+            if (val > 99) val = 99;
+            input.value = val;
+        }
+    </script>
+}

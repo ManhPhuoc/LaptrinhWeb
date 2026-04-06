@@ -1,0 +1,72 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<div class="flex flex-col items-center justify-center py-12">
+    <div class="w-full max-w-md">
+        <div class="bg-white rounded-3xl border border-ui-border shadow-2xl overflow-hidden">
+            <div class="p-8 md:p-12">
+                <div class="text-center mb-10">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-brand/10 text-brand rounded-3xl mb-6 shadow-inner">
+                        <i data-lucide="lock" class="w-10 h-10"></i>
+                    </div>
+                    <h2 class="text-3xl font-black tracking-tight text-ui-text mb-2">Chào mừng trở lại</h2>
+                    <p class="text-ui-muted text-sm font-medium">Vui lòng đăng nhập để tiếp tục mua sắm</p>
+                </div>
+
+                <form asp-area="Customer" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@returnUrl" method="post" class="space-y-6">
+                    <div asp-validation-summary="ModelOnly" class="bg-red-50 text-red-600 p-4 rounded-xl text-xs font-bold mb-6" role="alert"></div>
+                    
+                    <div class="space-y-2">
+                        <label asp-for="Email" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Địa chỉ Email</label>
+                        <div class="relative group">
+                            <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <input asp-for="Email" 
+                                   class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none" 
+                                   placeholder="email@@example.com" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label asp-for="Password" class="block text-[10px] font-black uppercase tracking-widest text-ui-muted ml-1">Mật khẩu</label>
+                        <div class="relative group">
+                            <i data-lucide="key-round" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-ui-muted group-focus-within:text-brand transition-colors"></i>
+                            <input asp-for="Password" type="password"
+                                   class="w-full pl-12 pr-4 py-4 bg-gray-50 border border-ui-border rounded-2xl text-sm focus:ring-4 focus:ring-brand/10 focus:border-brand transition-all outline-none" 
+                                   placeholder="••••••••" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-red-500 text-[10px] font-bold ml-1"></span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between px-1">
+                        <label class="flex items-center group cursor-pointer">
+                            <input type="checkbox" asp-for="RememberMe" class="w-4 h-4 rounded border-ui-border text-brand focus:ring-brand transition-all" />
+                            <span class="ml-2 text-xs font-bold text-ui-muted group-hover:text-ui-text transition-colors">Ghi nhớ tôi</span>
+                        </label>
+                        <a href="#" class="text-xs font-black text-brand hover:underline">Quên mật khẩu?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary w-full !py-4 shadow-xl shadow-brand/30 text-lg">
+                        Đăng nhập
+                    </button>
+                    
+                    <div class="text-center pt-6">
+                        <p class="text-ui-muted text-sm">Bạn chưa có tài khoản? 
+                            <a asp-action="Register" asp-route-returnUrl="@returnUrl" class="text-brand font-black hover:underline ml-1">Đăng ký ngay</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        lucide.createIcons();
+    </script>
+}

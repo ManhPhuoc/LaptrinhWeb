@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - NMP SHOP</title>
+    
+    <!-- TAILWIND CSS CDN with custom config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#3b82f6',
+                            DEFAULT: '#0066FF',
+                            dark: '#1d4ed8',
+                        },
+                        ui: {
+                            bg: '#F9FAFB',
+                            card: '#FFFFFF',
+                            text: '#111827',
+                            muted: '#6B7280',
+                            border: '#E5E7EB',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- GOOGLE FONTS (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- LUCIDE ICONS (mảnh và thanh lịch hơn Bootstrap Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style type="text/tailwindcss">
+        @@layer base {
+            body { @@apply bg-ui-bg text-ui-text font-sans antialiased; }
+        }
+        @@layer components {
+            .nav-link { @@apply flex items-center px-4 py-2 text-sm font-medium transition-colors hover:text-brand; }
+            .btn-primary { @@apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-brand text-white font-semibold transition-all hover:bg-brand-dark shadow-sm active:scale-95; }
+            .btn-outline { @@apply inline-flex items-center justify-center px-5 py-2.5 rounded-lg border-2 border-brand text-brand font-semibold transition-all hover:bg-brand hover:text-white active:scale-95; }
+            .glass-nav { @@apply sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-ui-border; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #aaa; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <!-- HEADER / NAVBAR -->
+    <header class="glass-nav">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="flex items-center justify-between h-20">
+                <!-- LOGO -->
+                <a href="/" class="flex items-center space-x-2">
+                    <span class="text-2xl font-bold tracking-tighter text-brand flex items-center">
+                        NMP <span class="text-ui-text ml-1">SHOP</span>
+                    </span>
+                </a>
+
+                <!-- NAV LINKS (DESKTOP) -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="nav-link text-ui-text/80">Trang chủ</a>
+                    <a asp-area="Customer" asp-controller="Product" asp-action="Index" class="nav-link text-ui-text/80">Sản phẩm</a>
+                </nav>
+
+                <!-- ACTIONS (Cart, Account) -->
+                <div class="flex items-center space-x-4">
+                    @if (User.Identity != null && User.Identity.IsAuthenticated)
+                    {
+                        <!-- Cart -->
+                        <a asp-area="Customer" asp-controller="Cart" asp-action="Index" class="relative p-2 text-ui-text/80 hover:text-brand transition-colors">
+                            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                            <span id="cartBadge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full shadow-sm hidden">0</span>
+                        </a>
+
+                        <!-- User Profile Dropdown (Simplified for rewrite) -->
+                        <div class="relative group">
+                            <button class="flex items-center space-x-2 p-2 hover:bg-gray-100 rounded-lg transition-all">
+                                <i data-lucide="user-circle" class="w-6 h-6 text-brand"></i>
+                                <span class="hidden sm:inline text-sm font-semibold truncate max-w-[100px]">@User.Identity.Name</span>
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </button>
+                            <div class="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-xl border border-ui-border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right">
+                                <div class="p-2 space-y-1">
+                                    <a asp-area="Customer" asp-controller="Order" asp-action="OrderHistory" class="flex items-center px-4 py-2.5 text-sm rounded-lg hover:bg-gray-50 transition-colors">
+                                        <i data-lucide="file-text" class="w-4 h-4 mr-3 opacity-70"></i> Đơn hàng
+                                    </a>
+                                    <a asp-area="Customer" asp-controller="Profile" asp-action="Index" class="flex items-center px-4 py-2.5 text-sm rounded-lg hover:bg-gray-50 transition-colors">
+                                        <i data-lucide="settings" class="w-4 h-4 mr-3 opacity-70"></i> Tài khoản
+                                    </a>
+                                    <div class="border-t border-ui-border my-1"></div>
+                                    <form asp-area="Customer" asp-controller="Account" asp-action="Logout" method="post" class="w-full">
+                                        <button type="submit" class="flex w-full items-center px-4 py-2.5 text-sm text-red-600 rounded-lg hover:bg-red-50 transition-colors">
+                                            <i data-lucide="log-out" class="w-4 h-4 mr-3 opacity-70"></i> Đăng xuất
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <a asp-area="Customer" asp-controller="Account" asp-action="Login" class="btn-outline !px-4 !py-2 text-sm">Đăng nhập</a>
+                        <a asp-area="Customer" asp-controller="Account" asp-action="Register" class="btn-primary !px-4 !py-2 text-sm shadow-brand/40">Đăng ký</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-7xl">
+        <!-- GLOBAL ALERTS -->
+        <div class="max-w-4xl mx-auto mb-8 space-y-4">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div id="successAlert" class="flex items-center p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl shadow-sm animate-in slide-in-from-top-4 duration-300">
+                    <i data-lucide="check-circle-2" class="w-5 h-5 mr-3 flex-shrink-0"></i>
+                    <span class="text-sm font-bold flex-grow">@TempData["SuccessMessage"]</span>
+                    <button onclick="this.parentElement.remove()" class="p-1 hover:bg-emerald-100 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div id="errorAlert" class="flex items-center p-4 bg-red-50 border border-red-200 text-red-800 rounded-2xl shadow-sm animate-in slide-in-from-top-4 duration-300">
+                    <i data-lucide="alert-circle" class="w-5 h-5 mr-3 flex-shrink-0"></i>
+                    <span class="text-sm font-bold flex-grow">@TempData["ErrorMessage"]</span>
+                    <button onclick="this.parentElement.remove()" class="p-1 hover:bg-red-100 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            }
+        </div>
+
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-4 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Intro & Contact -->
+                <div class="space-y-4 lg:col-span-2 lg:pr-12">
+                    <h3 class="text-2xl font-black tracking-tighter text-white mb-6">NMP <span class="text-brand">SHOP</span></h3>
+                    <p class="text-sm leading-relaxed text-gray-400 mb-6">
+                        Hệ thống bán lẻ thiết bị công nghệ chính hãng hàng đầu, cam kết chất lượng và dịch vụ tận tâm.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-start">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-brand mr-3 flex-shrink-0 mt-0.5"></i>
+                            <span>77 Nguyễn Huệ, Phú Nhuận, Thuận Hóa, Huế</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="phone" class="w-5 h-5 text-brand mr-3 flex-shrink-0"></i>
+                            <span>Hotline: <strong class="text-white">1900 1234</strong></span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-lucide="mail" class="w-5 h-5 text-brand mr-3 flex-shrink-0"></i>
+                            <a href="mailto:support@nmpshop.vn" class="hover:text-brand transition-colors">support@nmpshop.vn</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Customer Support -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Hỗ trợ khách hàng</h4>
+                    <ul class="text-sm space-y-3">
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Hướng dẫn mua hàng</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Tra cứu đơn hàng</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Phương thức thanh toán</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Câu hỏi thường gặp (FAQ)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Policies -->
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Chính sách chung</h4>
+                    <ul class="text-sm space-y-3">
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Chính sách bảo mật</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Chính sách bảo hành</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Chính sách đổi trả</a></li>
+                        <li><a href="#" class="hover:text-brand transition-colors flex items-center"><i data-lucide="chevron-right" class="w-4 h-4 mr-2 text-gray-600"></i> Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 border-t border-gray-800 flex justify-center text-center">
+                <p class="text-gray-500 text-sm">
+                    &copy; 2026 <strong>NMP SHOP</strong>
+                </p>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Cart Badge Loading
+        document.addEventListener('DOMContentLoaded', function () {
+            var badge = document.getElementById('cartBadge');
+            if (badge) {
+                fetch('/Customer/Cart/GetCartCount')
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.count > 0) {
+                            badge.textContent = data.count;
+                            badge.classList.remove('hidden');
+                        }
+                    })
+                    .catch(() => {});
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,64 @@
+@using SV22T1020704.Models.Sales
+@model List<OrderDetailViewInfo>
+@{
+    Layout = null;
+    int index = 1;
+    decimal totalPrice = 0;
+}
+<div class="card card-outline card-primary mb-3">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="bi bi-list-check me-2"></i>Chi tiết sản phẩm</h5>
+    </div>
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover table-striped mb-0">
+            <thead>
+                <tr class="table-info">
+                    <th class="text-center" style="width: 50px;">STT</th>
+                    <th style="width: 80px;">Ảnh</th>
+                    <th>Tên mặt hàng</th>
+                    <th class="text-center">ĐVT</th>
+                    <th class="text-end">Số lượng</th>
+                    <th class="text-end">Giá bán</th>
+                    <th class="text-end">Thành tiền</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center"><i>Không có thông tin mặt hàng nào.</i></td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        var amt = item.Quantity * item.SalePrice;
+                        totalPrice += amt;
+                        <tr>
+                            <td class="text-center align-middle">@(index++)</td>
+                            <td class="align-middle">
+                                <img src="@(string.IsNullOrEmpty(item.Photo) ? "/images/nophoto.png" : "http://localhost:5071/images/products/" + item.Photo)"
+                                     alt="Ảnh" class="img-thumbnail" style="width:50px; height:50px; object-fit:cover;" />
+                            </td>
+                            <td class="align-middle fw-semibold text-primary">@item.ProductName</td>
+                            <td class="text-center align-middle">@item.Unit</td>
+                            <td class="text-end align-middle">@item.Quantity</td>
+                            <td class="text-end align-middle">@item.SalePrice.ToString("N0")</td>
+                            <td class="text-end align-middle fw-bold">@amt.ToString("N0")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+            @if (Model != null && Model.Any())
+            {
+                <tfoot class="table-light">
+                    <tr>
+                        <th colspan="6" class="text-end">Tổng cộng:</th>
+                        <th class="text-end text-danger fs-5">@totalPrice.ToString("N0") đ</th>
+                    </tr>
+                </tfoot>
+            }
+        </table>
+    </div>
+</div>

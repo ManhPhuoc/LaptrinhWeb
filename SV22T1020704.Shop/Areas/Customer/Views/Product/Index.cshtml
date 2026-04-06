@@ -1,0 +1,198 @@
+@model ProductPagedResult
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var categories = ViewBag.Categories as List<CategoryViewModel> ?? new();
+    var currentSearch = ViewBag.CurrentSearch as string;
+    var currentCategoryId = ViewBag.CurrentCategoryId as int?;
+    var currentMinPrice = ViewBag.CurrentMinPrice as decimal?;
+    var currentMaxPrice = ViewBag.CurrentMaxPrice as decimal?;
+}
+
+<!-- HORIZONTAL SEARCH BAR (full-width, above everything) -->
+<div class="bg-white rounded-2xl border border-ui-border shadow-sm mb-8 overflow-hidden">
+    <div class="bg-gradient-to-r from-brand/5 to-transparent px-6 py-3 border-b border-ui-border flex items-center space-x-2">
+        <i data-lucide="search" class="w-5 h-5 text-brand"></i>
+        <h3 class="font-bold uppercase tracking-wider text-xs">Tìm kiếm mặt hàng</h3>
+    </div>
+    <form method="get" asp-action="Index" class="p-5">
+        <div class="flex flex-col md:flex-row items-end gap-4">
+            <!-- Loại hàng -->
+            <div class="w-full md:w-1/5">
+                <label class="block text-[11px] font-bold uppercase text-ui-muted mb-1.5">Loại hàng</label>
+                <select name="categoryId"
+                        class="w-full px-4 py-3 bg-gray-50 border border-ui-border rounded-xl text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none appearance-none cursor-pointer">
+                    <option value="">Tất cả</option>
+                    @foreach (var cat in categories)
+                    {
+                        <option value="@cat.CategoryId" selected="@(currentCategoryId == cat.CategoryId)">@cat.CategoryName</option>
+                    }
+                </select>
+            </div>
+
+            <!-- Tên mặt hàng -->
+            <div class="w-full md:flex-1">
+                <label class="block text-[11px] font-bold uppercase text-ui-muted mb-1.5">Tên mặt hàng</label>
+                <input type="text" name="search" value="@currentSearch"
+                       class="w-full px-4 py-3 bg-gray-50 border border-ui-border rounded-xl text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none"
+                       placeholder="Nhập tên cần tìm..." />
+            </div>
+
+            <!-- Giá từ -->
+            <div class="w-full md:w-[140px]">
+                <label class="block text-[11px] font-bold uppercase text-ui-muted mb-1.5">Giá từ</label>
+                <input type="number" name="minPrice" value="@currentMinPrice"
+                       class="w-full px-4 py-3 bg-gray-50 border border-ui-border rounded-xl text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none"
+                       placeholder="0" />
+            </div>
+
+            <!-- Giá đến -->
+            <div class="w-full md:w-[140px]">
+                <label class="block text-[11px] font-bold uppercase text-ui-muted mb-1.5">Giá đến</label>
+                <input type="number" name="maxPrice" value="@currentMaxPrice"
+                       class="w-full px-4 py-3 bg-gray-50 border border-ui-border rounded-xl text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all outline-none"
+                       placeholder="999.999.999" />
+            </div>
+
+            <!-- Nút tìm + Xóa lọc -->
+            <div class="flex gap-2 w-full md:w-auto">
+                <button type="submit" class="btn-primary !py-3 !px-6 whitespace-nowrap shadow-brand/30">
+                    <i data-lucide="search" class="w-4 h-4 mr-1.5 inline"></i>Tìm kiếm
+                </button>
+                <a asp-action="Index" class="inline-flex items-center justify-center px-4 py-3 rounded-xl border-2 border-ui-border text-ui-muted hover:text-red-500 hover:border-red-200 hover:bg-red-50 transition-all text-sm font-semibold whitespace-nowrap">
+                    <i data-lucide="x" class="w-4 h-4 mr-1"></i>Xóa lọc
+                </a>
+            </div>
+        </div>
+    </form>
+</div>
+
+<!-- MAIN CONTENT: Sidebar + Products -->
+<div class="flex flex-col lg:flex-row gap-8">
+    <!-- LEFT SIDEBAR (Categories only) -->
+    <aside class="w-full lg:w-1/4">
+        <div class="bg-white rounded-2xl border border-ui-border overflow-hidden shadow-sm sticky top-24">
+            <div class="bg-gray-50/50 px-6 py-4 border-b border-ui-border flex items-center space-x-2">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-brand"></i>
+                <h3 class="font-bold uppercase tracking-wider text-xs">Danh mục</h3>
+            </div>
+            <div class="p-2">
+                <a asp-action="Index" asp-route-categoryId=""
+                   class="flex items-center px-4 py-3 rounded-xl text-sm transition-all @(currentCategoryId == null ? "bg-brand/10 text-brand font-bold" : "hover:bg-gray-50 text-ui-text/70")">
+                   <i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> Tất cả sản phẩm
+                </a>
+                @foreach (var cat in categories)
+                {
+                    <a asp-action="Index" asp-route-categoryId="@cat.CategoryId" asp-route-search="@currentSearch"
+                       class="flex items-center px-4 py-3 rounded-xl text-sm transition-all @(currentCategoryId == cat.CategoryId ? "bg-brand/10 text-brand font-bold" : "hover:bg-gray-50 text-ui-text/70")">
+                       <i data-lucide="chevron-right" class="w-4 h-4 mr-2"></i> @cat.CategoryName
+                    </a>
+                }
+            </div>
+        </div>
+    </aside>
+
+    <!-- PRODUCT LIST -->
+    <main class="w-full lg:w-3/4 space-y-8">
+        <div class="flex items-center justify-between">
+            <h2 class="text-2xl font-bold flex items-center">
+                <i data-lucide="sparkles" class="w-6 h-6 text-brand mr-2"></i>
+                Sản phẩm mới nhất
+            </h2>
+            <div class="text-sm text-ui-muted">Tìm thấy <span class="font-bold text-ui-text">@Model.TotalCount</span> sản phẩm</div>
+        </div>
+
+        @if (!Model.Items.Any())
+        {
+            <div class="bg-white rounded-2xl border border-ui-border p-12 text-center space-y-4">
+                <div class="bg-gray-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto">
+                    <i data-lucide="package-search" class="w-8 h-8 text-ui-muted"></i>
+                </div>
+                <h3 class="text-lg font-bold">Không tìm thấy sản phẩm nào</h3>
+                <p class="text-ui-muted">Vui lòng thử lại với các tiêu chí tìm kiếm khác.</p>
+                <a asp-action="Index" class="btn-outline text-sm">Xóa bộ lọc</a>
+            </div>
+        }
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            @foreach (var p in Model.Items)
+            {
+                <div class="group bg-white rounded-2xl border border-ui-border overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="aspect-square bg-gray-50 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="@p.ProductName" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                        <div class="absolute top-4 left-4">
+                             <span class="bg-white/90 backdrop-blur-md text-[10px] uppercase font-black px-2 py-1 rounded shadow-sm">@p.CategoryName</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-[10px] uppercase font-bold tracking-widest text-ui-muted mb-1">Thương hiệu: NMP SHOP</div>
+                        <h3 class="font-bold text-lg mb-2 group-hover:text-brand transition-colors line-clamp-1">@p.ProductName</h3>
+                        <div class="flex items-baseline space-x-2 mb-6">
+                            <span class="text-brand font-black text-xl">@p.Price.ToString("N0")đ</span>
+                            <span class="text-ui-muted text-xs line-through opacity-60">@((p.Price * 1.2m).ToString("N0"))đ</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a asp-action="Details" asp-route-id="@p.ProductId"
+                               class="inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold border-2 border-ui-border rounded-xl hover:bg-ui-bg transition-colors">
+                                Chi tiết
+                            </a>
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                <input type="hidden" name="productId" value="@p.ProductId" />
+                                <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                                <button type="submit" class="w-full inline-flex items-center justify-center px-4 py-2.5 text-xs font-bold bg-brand text-white rounded-xl hover:bg-brand-dark transition-colors shadow-brand/20">
+                                    <i data-lucide="plus" class="w-3 h-3 mr-1"></i>Thêm
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- PAGINATION -->
+        @if (Model.TotalPages > 1)
+        {
+            <div class="flex justify-center pt-8">
+                <nav class="flex items-center space-x-2">
+                    <a asp-action="Index"
+                       asp-route-page="@(Model.Page - 1)"
+                       asp-route-search="@currentSearch"
+                       asp-route-categoryId="@currentCategoryId"
+                       asp-route-minPrice="@currentMinPrice"
+                       asp-route-maxPrice="@currentMaxPrice"
+                       class="p-3 rounded-xl border border-ui-border hover:bg-white hover:text-brand transition-all @(Model.HasPreviousPage ? "" : "pointer-events-none opacity-40")">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </a>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <a asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-search="@currentSearch"
+                           asp-route-categoryId="@currentCategoryId"
+                           asp-route-minPrice="@currentMinPrice"
+                           asp-route-maxPrice="@currentMaxPrice"
+                           class="w-12 h-12 flex items-center justify-center rounded-xl font-bold text-sm transition-all @(i == Model.Page ? "bg-brand text-white shadow-lg shadow-brand/20" : "hover:bg-white text-ui-muted hover:text-brand border border-transparent hover:border-ui-border")">
+                            @i
+                        </a>
+                    }
+
+                    <a asp-action="Index"
+                       asp-route-page="@(Model.Page + 1)"
+                       asp-route-search="@currentSearch"
+                       asp-route-categoryId="@currentCategoryId"
+                       asp-route-minPrice="@currentMinPrice"
+                       asp-route-maxPrice="@currentMaxPrice"
+                       class="p-3 rounded-xl border border-ui-border hover:bg-white hover:text-brand transition-all @(Model.HasNextPage ? "" : "pointer-events-none opacity-40")">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </a>
+                </nav>
+            </div>
+        }
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        lucide.createIcons();
+    </script>
+}

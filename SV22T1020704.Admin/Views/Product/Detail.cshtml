@@ -1,0 +1,152 @@
+﻿@model SV22T1020704.Models.Catalog.Product
+@{
+    ViewBag.Title = "Quản lý Mặt hàng";
+}
+
+<div class="box box-primary">
+    <div class="box-header with-border">
+        <h3 class="box-title">Thông tin mặt hàng</h3>
+        <div class="box-tools pull-right">
+            <button type="button" class="btn btn-box-tool" data-widget="collapse" data-toggle="tooltip" title="" data-original-title="Collapse">
+                <i class="fa fa-minus"></i>
+            </button>
+        </div>
+    </div>
+    <div class="box-body">
+        <div class="row">
+            <div class="col-md-9">
+                <form class="form-horizontal">
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Tên mặt hàng:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static"><b>@Model.ProductName</b></p>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Mô tả:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static">@Model.ProductDescription</p>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Loại hàng:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static">Thực phẩm (Dữ liệu mẫu)</p>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Nhà cung cấp:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static">Công ty ABC (Dữ liệu mẫu)</p>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Đơn vị tính:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static">@Model.Unit</p>
+                        </div>
+                    </div>
+                    <div class="form-group mb-2">
+                        <label class="control-label col-sm-3">Giá bán:</label>
+                        <div class="col-sm-9">
+                            <p class="form-control-static">@Model.Price.ToString("N0") VNĐ</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-md-3">
+                <div class="text-center">
+                    <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "no_image.png" : Model.Photo)"
+                         class="img-thumbnail" style="width:200px" alt="Product Image" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="box-footer">
+        <a href="~/Product/Edit/@Model.ProductID" class="btn btn-primary"><i class="bi bi-pencil-square"></i> Sửa mặt hàng</a>
+        <a href="~/Product" class="btn btn-default">Quay lại</a>
+    </div>
+</div>
+
+@* PHẦN THƯ VIỆN ẢNH (ListPhoto/Add/Edit/Delete Photo) *@
+<div class="box box-info mt-3">
+    <div class="box-header with-border">
+        <h3 class="box-title">Thư viện ảnh</h3>
+        <div class="box-tools pull-right">
+            <a href="~/Product/Photo/@Model.ProductID?method=add" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-circle"></i> Thêm ảnh
+            </a>
+        </div>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr class="bg-gray">
+                    <th style="width:150px">Ảnh</th>
+                    <th>Mô tả / Thứ tự</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-right" style="width:100px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="vertical-align:middle">
+                        <img src="~/images/products/sample_1.jpg" style="width:100px" class="img-thumbnail" />
+                    </td>
+                    <td style="vertical-align:middle">
+                        Ảnh mặt bên sản phẩm <br />
+                        Thứ tự hiển thị: <b>1</b>
+                    </td>
+                    <td class="text-center" style="vertical-align:middle">Hiển thị</td>
+                    <td class="text-right" style="vertical-align:middle">
+                        <a href="~/Product/Photo/@Model.ProductID?method=edit&photoId=1" class="btn btn-xs btn-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="~/Product/Photo/@Model.ProductID?method=delete&photoId=1" class="btn btn-xs btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@* PHẦN THUỘC TÍNH (ListAttributes/Add/Edit/Delete Attribute) *@
+<div class="box box-success mt-3">
+    <div class="box-header with-border">
+        <h3 class="box-title">Thuộc tính của mặt hàng</h3>
+        <div class="box-tools pull-right">
+            <a href="~/Product/Attribute/@Model.ProductID?method=add" class="btn btn-sm btn-primary">
+                <i class="bi bi-plus-circle"></i> Thêm thuộc tính
+            </a>
+        </div>
+    </div>
+    <div class="box-body">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr class="bg-gray">
+                    <th>Tên thuộc tính</th>
+                    <th>Giá trị thuộc tính</th>
+                    <th style="width:150px">Thứ tự hiển thị</th>
+                    <th class="text-right" style="width:100px">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="vertical-align:middle">Kích thước</td>
+                    <td style="vertical-align:middle">Size L</td>
+                    <td style="vertical-align:middle">1</td>
+                    <td class="text-right" style="vertical-align:middle">
+                        <a href="~/Product/Attribute/@Model.ProductID?method=edit&attributeId=1" class="btn btn-xs btn-primary">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="~/Product/Attribute/@Model.ProductID?method=delete&attributeId=1" class="btn btn-xs btn-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
